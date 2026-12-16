@@ -3,8 +3,8 @@
   "owner": "Paul Branfield",
   "gym": "Sanctum",
   "exportedOn": "2026-12-16",
-  "totalSessions": 95,
-  "totalSetsLogged": 1967,
+  "totalSessions": 97,
+  "totalSetsLogged": 2015,
   "dateRange": {
    "first": "2026-05-12",
    "last": "2026-12-16"
@@ -1591,6 +1591,286 @@
    "programme": "Body-Part Split (3 day)",
    "location": "Sanctum",
    "source": "sanctum-legacy"
+  },
+  {
+   "id": 1748289600000,
+   "day": 0,
+   "dayName": "Chest / Biceps / Shoulders",
+   "date": "2026-05-26T20:00:00.000Z",
+   "duration": 80,
+   "exercises": [
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 10,
+       "r": 12
+      },
+      {
+       "w": 10,
+       "r": 12
+      },
+      {
+       "w": 10,
+       "r": 12
+      },
+      {
+       "w": 10,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Inner Chest",
+     "sets": [
+      {
+       "w": 20,
+       "r": 10
+      },
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 17.5,
+       "r": 12
+      },
+      {
+       "w": 17.5,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Hoist Pec Fly",
+     "sets": [
+      {
+       "w": 47,
+       "r": 12
+      },
+      {
+       "w": 47,
+       "r": 12
+      },
+      {
+       "w": 47,
+       "r": 12
+      },
+      {
+       "w": 47,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Lateral Raise",
+     "sets": [
+      {
+       "w": 17.5,
+       "r": 12
+      },
+      {
+       "w": 15,
+       "r": 12
+      },
+      {
+       "w": 15,
+       "r": 12
+      },
+      {
+       "w": 15,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gymleco Biceps Curl",
+     "sets": [
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Biceps Curl",
+     "sets": [
+      {
+       "w": 32,
+       "r": 12
+      },
+      {
+       "w": 32,
+       "r": 12
+      },
+      {
+       "w": 32,
+       "r": 12
+      },
+      {
+       "w": 32,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Hammer Curl",
+     "sets": [
+      {
+       "w": 10,
+       "r": 12
+      },
+      {
+       "w": 10,
+       "r": 12
+      },
+      {
+       "w": 10,
+       "r": 12
+      },
+      {
+       "w": 10,
+       "r": 12
+      }
+     ]
+    }
+   ],
+   "legacyDay": 2,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy",
+   "notes": "Restored from repo history (removed in 'clean sessions' commit, 27 May 2026); may duplicate a neighbouring session."
+  },
+  {
+   "id": 1748376000000,
+   "day": 0,
+   "dayName": "Legs / Lower Back",
+   "date": "2026-05-27T19:00:00.000Z",
+   "duration": 60,
+   "exercises": [
+    {
+     "name": "Leg Press",
+     "sets": [
+      {
+       "w": 90,
+       "r": 12
+      },
+      {
+       "w": 90,
+       "r": 12
+      },
+      {
+       "w": 90,
+       "r": 12
+      },
+      {
+       "w": 90,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Single-Leg Press",
+     "sets": [
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Booty Booster",
+     "sets": [
+      {
+       "w": 40,
+       "r": 12
+      },
+      {
+       "w": 40,
+       "r": 12
+      },
+      {
+       "w": 40,
+       "r": 12
+      },
+      {
+       "w": 40,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Hoist Leg Curl",
+     "sets": [
+      {
+       "w": 77,
+       "r": 12
+      },
+      {
+       "w": 77,
+       "r": 12
+      },
+      {
+       "w": 77,
+       "r": 12
+      },
+      {
+       "w": 86,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Romanian Deadlift",
+     "sets": [
+      {
+       "w": 25,
+       "r": 10
+      },
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      }
+     ]
+    }
+   ],
+   "legacyDay": 3,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy",
+   "notes": "Restored from repo history (removed in 'clean sessions' commit, 27 May 2026); may duplicate a neighbouring session."
   },
   {
    "id": 1748390400002,
