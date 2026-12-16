@@ -3,10 +3,10 @@
   "owner": "Paul Branfield",
   "gym": "Sanctum",
   "exportedOn": "2026-12-16",
-  "totalSessions": 46,
-  "totalSetsLogged": 737,
+  "totalSessions": 95,
+  "totalSetsLogged": 1967,
   "dateRange": {
-   "first": "2026-08-13",
+   "first": "2026-05-12",
    "last": "2026-12-16"
   },
   "lifter": {
@@ -24,7 +24,7 @@
    "caloriesPerDay": "2200-2300",
    "proteinGramsPerDay": "160-180"
   },
-  "coverage": "Set-by-set record of the Upper/Lower and Full Body programmes from 13 Aug 2026 onward. Sessions to 16 Sep were logged conversationally; from 19 Sep they come from the FORGE app export (source: 'forge') and additionally carry RIR, a FORGE session id and a finished/unfinished status. An earlier body-part-split history of roughly 49 sessions (May-Jul 2026) exists in the sanctum-tracker repo and is NOT in this file.",
+  "coverage": "Set-by-set record of the Upper/Lower and Full Body programmes from 13 Aug 2026 onward. Sessions to 16 Sep were logged conversationally; from 19 Sep they come from the FORGE app export (source: 'forge') and additionally carry RIR, a FORGE session id and a finished/unfinished status. An earlier body-part-split history of roughly 49 sessions (May-Jul 2026) exists in the sanctum-tracker repo and is NOT in this file. Sessions from 12 May to 12 Aug 2026 (the earlier Body-Part Split, source 'sanctum-legacy', plus 7 hotel sessions on the China trip, source 'hotel') were merged in from the tracker app's sessions.json and travel-sessions.json; they use day 0 and keep their original split day number in legacyDay (1 = Back/Triceps/Rear Delts, 2 = Chest/Biceps(/Shoulders), 3 = Legs(/Lower Back)).",
   "supplements": [
    "creatine monohydrate 5g/day",
    "whey (C4)",
@@ -39,13 +39,15 @@
    "dayName": "training day label, e.g. 'Upper A (Horizontal)'",
    "day": "1 = Upper A, 2 = Lower A, 3 = Upper B, 4 = Lower B, 5 = Full Body A, 6 = Full Body B, 0 = one-off / travel / ad hoc",
    "block": "training block label where applicable",
-   "source": "'sanctum' = logged conversationally, 'forge' = imported from the FORGE app, 'hotel' = travel session",
+   "source": "'sanctum' = logged conversationally, 'forge' = imported from the FORGE app, 'hotel' = travel session, 'sanctum-legacy' = Body-Part Split era (May-Aug 2026), 'app' = logged in the Sanctum Tracker web app",
    "exercises": "array of {name, sets: [{w, r}], notes?}",
    "cardio": "optional {type, minutes, kcal?, notes?}",
    "notes": "session-level notes",
    "forgeSessionId": "FORGE's own session id, present on imported sessions; use it to deduplicate",
    "status": "'finished' or 'unfinished' as marked in FORGE. A finished session may still hold fewer sets than the programme calls for.",
-   "finished": "FORGE finish timestamp. Start and finish can span days - do not read it as session duration."
+   "finished": "FORGE finish timestamp. Start and finish can span days - do not read it as session duration.",
+   "legacyDay": "only on sanctum-legacy and hotel sessions: the day number in the old Body-Part Split (1 = Back/Triceps/Rear Delts, 2 = Chest/Biceps(/Shoulders), 3 = Legs(/Lower Back))",
+   "duration": "optional session length in minutes"
   },
   "setFields": {
    "w": "load in kg as set on the machine or bar",
@@ -150,6 +152,7362 @@
   ]
  },
  "sessions": [
+  {
+   "id": 1747076400000,
+   "day": 0,
+   "dayName": "Back / Triceps / Rear Delts",
+   "date": "2026-05-12T18:00:00.000Z",
+   "duration": 45,
+   "exercises": [
+    {
+     "name": "Lat Pulldown",
+     "sets": [
+      {
+       "w": 70,
+       "r": 12
+      },
+      {
+       "w": 70,
+       "r": 12
+      },
+      {
+       "w": 70,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Plate-Loaded Row",
+     "sets": [
+      {
+       "w": 40,
+       "r": 12
+      },
+      {
+       "w": 40,
+       "r": 12
+      },
+      {
+       "w": 40,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Single-Arm Cable Row",
+     "sets": [
+      {
+       "w": 17.5,
+       "r": 12
+      },
+      {
+       "w": 17.5,
+       "r": 12
+      },
+      {
+       "w": 17.5,
+       "r": 12
+      },
+      {
+       "w": 17.5,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Cable Face Pull",
+     "sets": [
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Reverse Pec Deck",
+     "sets": [
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Machine Dip",
+     "sets": [
+      {
+       "w": 40,
+       "r": 12
+      },
+      {
+       "w": 40,
+       "r": 12
+      },
+      {
+       "w": 40,
+       "r": 12
+      },
+      {
+       "w": 40,
+       "r": 12
+      }
+     ]
+    }
+   ],
+   "legacyDay": 1,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1747327200000,
+   "day": 0,
+   "dayName": "Chest / Biceps / Shoulders",
+   "date": "2026-05-15T19:00:00.000Z",
+   "duration": 90,
+   "exercises": [
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 20,
+       "r": 6
+      },
+      {
+       "w": 20,
+       "r": 6
+      },
+      {
+       "w": 20,
+       "r": 6
+      },
+      {
+       "w": 20,
+       "r": 6
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Inner Chest",
+     "sets": [
+      {
+       "w": 30,
+       "r": 10
+      },
+      {
+       "w": 30,
+       "r": 10
+      },
+      {
+       "w": 30,
+       "r": 10
+      },
+      {
+       "w": 30,
+       "r": 10
+      }
+     ]
+    },
+    {
+     "name": "Hoist Pec Fly",
+     "sets": [
+      {
+       "w": 34,
+       "r": 12
+      },
+      {
+       "w": 34,
+       "r": 12
+      },
+      {
+       "w": 34,
+       "r": 12
+      },
+      {
+       "w": 39,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Shoulder Press",
+     "sets": [
+      {
+       "w": 5,
+       "r": 12
+      },
+      {
+       "w": 5,
+       "r": 12
+      },
+      {
+       "w": 5,
+       "r": 12
+      },
+      {
+       "w": 7.5,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Lateral Raise",
+     "sets": [
+      {
+       "w": 20.0,
+       "r": 12
+      },
+      {
+       "w": 20.0,
+       "r": 12
+      },
+      {
+       "w": 20.0,
+       "r": 12
+      },
+      {
+       "w": 25.0,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gymleco Biceps Curl",
+     "sets": [
+      {
+       "w": 17.5,
+       "r": 12
+      },
+      {
+       "w": 17.5,
+       "r": 12
+      },
+      {
+       "w": 15,
+       "r": 12
+      },
+      {
+       "w": 15,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Biceps Curl",
+     "sets": [
+      {
+       "w": 23,
+       "r": 12
+      },
+      {
+       "w": 27,
+       "r": 12
+      },
+      {
+       "w": 27,
+       "r": 12
+      },
+      {
+       "w": 27,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Hammer Curl",
+     "sets": [
+      {
+       "w": 7.5,
+       "r": 12
+      },
+      {
+       "w": 7.5,
+       "r": 12
+      },
+      {
+       "w": 7.5,
+       "r": 12
+      },
+      {
+       "w": 7.5,
+       "r": 12
+      }
+     ]
+    }
+   ],
+   "legacyDay": 2,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1747409400000,
+   "day": 0,
+   "dayName": "Back / Triceps / Rear Delts",
+   "date": "2026-05-16T17:00:00.000Z",
+   "duration": 90,
+   "exercises": [
+    {
+     "name": "Lat Pulldown",
+     "sets": [
+      {
+       "w": 79,
+       "r": 8
+      },
+      {
+       "w": 70,
+       "r": 12
+      },
+      {
+       "w": 70,
+       "r": 12
+      },
+      {
+       "w": 70,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Plate-Loaded Row",
+     "sets": [
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Single-Arm Cable Row",
+     "sets": [
+      {
+       "w": 17.5,
+       "r": 12
+      },
+      {
+       "w": 17.5,
+       "r": 12
+      },
+      {
+       "w": 15,
+       "r": 12
+      },
+      {
+       "w": 15,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Cable Face Pull",
+     "sets": [
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Reverse Pec Deck",
+     "sets": [
+      {
+       "w": 35,
+       "r": 9
+      },
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Machine Dip",
+     "sets": [
+      {
+       "w": 40,
+       "r": 12
+      },
+      {
+       "w": 40,
+       "r": 12
+      },
+      {
+       "w": 45,
+       "r": 12
+      },
+      {
+       "w": 45,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "V-Bar Pushdown",
+     "sets": [
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      }
+     ]
+    }
+   ],
+   "legacyDay": 1,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1747509000000,
+   "day": 0,
+   "dayName": "Legs / Lower Back",
+   "date": "2026-05-17T19:00:00.000Z",
+   "duration": 75,
+   "exercises": [
+    {
+     "name": "Leg Press",
+     "sets": [
+      {
+       "w": 40,
+       "r": 12
+      },
+      {
+       "w": 40,
+       "r": 12
+      },
+      {
+       "w": 40,
+       "r": 12
+      },
+      {
+       "w": 40,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Single-Leg Press",
+     "sets": [
+      {
+       "w": 10,
+       "r": 12
+      },
+      {
+       "w": 10,
+       "r": 12
+      },
+      {
+       "w": 10,
+       "r": 12
+      },
+      {
+       "w": 10,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Hoist Leg Curl",
+     "sets": [
+      {
+       "w": 36,
+       "r": 12
+      },
+      {
+       "w": 50,
+       "r": 12
+      },
+      {
+       "w": 59,
+       "r": 12
+      },
+      {
+       "w": 59,
+       "r": 12
+      },
+      {
+       "w": 77,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Booty Booster",
+     "sets": [
+      {
+       "w": 15,
+       "r": 12
+      },
+      {
+       "w": 15,
+       "r": 12
+      },
+      {
+       "w": 15,
+       "r": 12
+      },
+      {
+       "w": 15,
+       "r": 12
+      },
+      {
+       "w": 15,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Romanian Deadlift",
+     "sets": [
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      }
+     ]
+    }
+   ],
+   "legacyDay": 3,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1747600800000,
+   "day": 0,
+   "dayName": "Chest / Biceps / Shoulders",
+   "date": "2026-05-18T20:30:00.000Z",
+   "duration": 75,
+   "exercises": [
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 20,
+       "r": 10
+      },
+      {
+       "w": 20,
+       "r": 10
+      },
+      {
+       "w": 20,
+       "r": 10
+      },
+      {
+       "w": 20,
+       "r": 10
+      }
+     ]
+    },
+    {
+     "name": "Hoist Pec Fly",
+     "sets": [
+      {
+       "w": 39,
+       "r": 12
+      },
+      {
+       "w": 39,
+       "r": 12
+      },
+      {
+       "w": 43,
+       "r": 12
+      },
+      {
+       "w": 43,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Inner Chest",
+     "sets": [
+      {
+       "w": 35.0,
+       "r": 10
+      },
+      {
+       "w": 32.5,
+       "r": 11
+      },
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Shoulder Press",
+     "sets": [
+      {
+       "w": 7.5,
+       "r": 12
+      },
+      {
+       "w": 7.5,
+       "r": 12
+      },
+      {
+       "w": 7.5,
+       "r": 12
+      },
+      {
+       "w": 7.5,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Lateral Raise",
+     "sets": [
+      {
+       "w": 27.5,
+       "r": 12
+      },
+      {
+       "w": 27.5,
+       "r": 12
+      },
+      {
+       "w": 27.5,
+       "r": 12
+      },
+      {
+       "w": 27.5,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gymleco Biceps Curl",
+     "sets": [
+      {
+       "w": 17.5,
+       "r": 12
+      },
+      {
+       "w": 17.5,
+       "r": 12
+      },
+      {
+       "w": 17.5,
+       "r": 12
+      },
+      {
+       "w": 17.5,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Biceps Curl",
+     "sets": [
+      {
+       "w": 27,
+       "r": 12
+      },
+      {
+       "w": 27,
+       "r": 12
+      },
+      {
+       "w": 27,
+       "r": 12
+      },
+      {
+       "w": 27,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Hammer Curl",
+     "sets": [
+      {
+       "w": 10,
+       "r": 12
+      },
+      {
+       "w": 10,
+       "r": 12
+      },
+      {
+       "w": 10,
+       "r": 12
+      },
+      {
+       "w": 10,
+       "r": 12
+      }
+     ]
+    }
+   ],
+   "legacyDay": 2,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1747768200000,
+   "day": 0,
+   "dayName": "Back / Triceps / Rear Delts",
+   "date": "2026-05-20T19:00:00.000Z",
+   "duration": 90,
+   "exercises": [
+    {
+     "name": "Lat Pulldown",
+     "sets": [
+      {
+       "w": 15,
+       "r": 12
+      },
+      {
+       "w": 60,
+       "r": 12
+      },
+      {
+       "w": 60,
+       "r": 12
+      },
+      {
+       "w": 60,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Plate-Loaded Row",
+     "sets": [
+      {
+       "w": 22.5,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 17.5,
+       "r": 12
+      },
+      {
+       "w": 17.5,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Single-Arm Cable Row",
+     "sets": [
+      {
+       "w": 15,
+       "r": 12
+      },
+      {
+       "w": 15,
+       "r": 12
+      },
+      {
+       "w": 15,
+       "r": 12
+      },
+      {
+       "w": 15,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Cable Face Pull",
+     "sets": [
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Reverse Pec Deck",
+     "sets": [
+      {
+       "w": 25,
+       "r": 9
+      },
+      {
+       "w": 25,
+       "r": 10
+      },
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Machine Dip",
+     "sets": [
+      {
+       "w": 61,
+       "r": 12
+      },
+      {
+       "w": 61,
+       "r": 12
+      },
+      {
+       "w": 61,
+       "r": 12
+      },
+      {
+       "w": 61,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Overhead Cable Extension",
+     "sets": [
+      {
+       "w": 15,
+       "r": 12
+      },
+      {
+       "w": 15,
+       "r": 12
+      },
+      {
+       "w": 15,
+       "r": 12
+      },
+      {
+       "w": 15,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "V-Bar Pushdown",
+     "sets": [
+      {
+       "w": 22.5,
+       "r": 10
+      },
+      {
+       "w": 22.5,
+       "r": 10
+      },
+      {
+       "w": 22.5,
+       "r": 10
+      },
+      {
+       "w": 22.5,
+       "r": 12
+      }
+     ]
+    }
+   ],
+   "legacyDay": 1,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1747958400000,
+   "day": 0,
+   "dayName": "Chest / Biceps / Shoulders",
+   "date": "2026-05-22T20:00:00.000Z",
+   "duration": 90,
+   "exercises": [
+    {
+     "name": "Gym80 Inner Chest",
+     "sets": [
+      {
+       "w": 35.0,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Hoist Pec Fly",
+     "sets": [
+      {
+       "w": 43,
+       "r": 12
+      },
+      {
+       "w": 43,
+       "r": 12
+      },
+      {
+       "w": 43,
+       "r": 12
+      },
+      {
+       "w": 43,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Shoulder Press",
+     "sets": [
+      {
+       "w": 10,
+       "r": 12
+      },
+      {
+       "w": 10,
+       "r": 12
+      },
+      {
+       "w": 10,
+       "r": 12
+      },
+      {
+       "w": 10,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Lateral Raise",
+     "sets": [
+      {
+       "w": 30.0,
+       "r": 12
+      },
+      {
+       "w": 30.0,
+       "r": 12
+      },
+      {
+       "w": 30.0,
+       "r": 12
+      },
+      {
+       "w": 30.0,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gymleco Biceps Curl",
+     "sets": [
+      {
+       "w": 17.5,
+       "r": 12
+      },
+      {
+       "w": 17.5,
+       "r": 12
+      },
+      {
+       "w": 17.5,
+       "r": 12
+      },
+      {
+       "w": 17.5,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Biceps Curl",
+     "sets": [
+      {
+       "w": 32,
+       "r": 12
+      },
+      {
+       "w": 32,
+       "r": 10
+      },
+      {
+       "w": 27,
+       "r": 12
+      },
+      {
+       "w": 27,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Hammer Curl",
+     "sets": [
+      {
+       "w": 10,
+       "r": 10
+      },
+      {
+       "w": 7.5,
+       "r": 12
+      },
+      {
+       "w": 7.5,
+       "r": 12
+      },
+      {
+       "w": 7.5,
+       "r": 12
+      }
+     ]
+    }
+   ],
+   "legacyDay": 2,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1748044800000,
+   "day": 0,
+   "dayName": "Legs / Lower Back",
+   "date": "2026-05-23T20:00:00.000Z",
+   "duration": 75,
+   "exercises": [
+    {
+     "name": "Leg Press",
+     "sets": [
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 60,
+       "r": 12
+      },
+      {
+       "w": 85,
+       "r": 12
+      },
+      {
+       "w": 85,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Single-Leg Press",
+     "sets": [
+      {
+       "w": 35,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Hoist Leg Curl",
+     "sets": [
+      {
+       "w": 77,
+       "r": 12
+      },
+      {
+       "w": 77,
+       "r": 12
+      },
+      {
+       "w": 77,
+       "r": 12
+      },
+      {
+       "w": 77,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Booty Booster",
+     "sets": [
+      {
+       "w": 35,
+       "r": 12
+      },
+      {
+       "w": 35,
+       "r": 12
+      },
+      {
+       "w": 35,
+       "r": 12
+      },
+      {
+       "w": 35,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Romanian Deadlift",
+     "sets": [
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 40,
+       "r": 12
+      },
+      {
+       "w": 40,
+       "r": 12
+      }
+     ]
+    }
+   ],
+   "legacyDay": 3,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1748094600000,
+   "day": 0,
+   "dayName": "Back / Triceps / Rear Delts",
+   "date": "2026-05-24T19:00:00.000Z",
+   "duration": 75,
+   "exercises": [
+    {
+     "name": "Lat Pulldown",
+     "sets": [
+      {
+       "w": 60,
+       "r": 12
+      },
+      {
+       "w": 60,
+       "r": 12
+      },
+      {
+       "w": 60,
+       "r": 12
+      },
+      {
+       "w": 60,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 55 Degree Row",
+     "sets": [
+      {
+       "w": 17.5,
+       "r": 8
+      },
+      {
+       "w": 15,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Low Row",
+     "sets": [
+      {
+       "w": 15,
+       "r": 12
+      },
+      {
+       "w": 15,
+       "r": 12
+      },
+      {
+       "w": 15,
+       "r": 12
+      },
+      {
+       "w": 15,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Cable Face Pull",
+     "sets": [
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Reverse Pec Deck",
+     "sets": [
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Machine Dip",
+     "sets": [
+      {
+       "w": 69,
+       "r": 12
+      },
+      {
+       "w": 69,
+       "r": 12
+      },
+      {
+       "w": 69,
+       "r": 12
+      },
+      {
+       "w": 69,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Overhead Cable Extension",
+     "sets": [
+      {
+       "w": 17.5,
+       "r": 12
+      },
+      {
+       "w": 17.5,
+       "r": 12
+      },
+      {
+       "w": 17.5,
+       "r": 12
+      },
+      {
+       "w": 17.5,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "V-Bar Pushdown",
+     "sets": [
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 22.5,
+       "r": 12
+      },
+      {
+       "w": 22.5,
+       "r": 12
+      },
+      {
+       "w": 22.5,
+       "r": 12
+      }
+     ]
+    }
+   ],
+   "legacyDay": 1,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1748390400002,
+   "day": 0,
+   "dayName": "Chest / Biceps / Shoulders",
+   "date": "2026-05-27T20:00:00.000Z",
+   "duration": 80,
+   "exercises": [
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Inner Chest",
+     "sets": [
+      {
+       "w": 40,
+       "r": 10
+      },
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 35.0,
+       "r": 12
+      },
+      {
+       "w": 35.0,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Hoist Pec Fly",
+     "sets": [
+      {
+       "w": 47,
+       "r": 12
+      },
+      {
+       "w": 47,
+       "r": 12
+      },
+      {
+       "w": 47,
+       "r": 12
+      },
+      {
+       "w": 47,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Lateral Raise",
+     "sets": [
+      {
+       "w": 35.0,
+       "r": 12
+      },
+      {
+       "w": 30.0,
+       "r": 12
+      },
+      {
+       "w": 30.0,
+       "r": 12
+      },
+      {
+       "w": 30.0,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gymleco Biceps Curl",
+     "sets": [
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Biceps Curl",
+     "sets": [
+      {
+       "w": 32,
+       "r": 12
+      },
+      {
+       "w": 32,
+       "r": 12
+      },
+      {
+       "w": 32,
+       "r": 12
+      },
+      {
+       "w": 32,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Hammer Curl",
+     "sets": [
+      {
+       "w": 10,
+       "r": 12
+      },
+      {
+       "w": 10,
+       "r": 12
+      },
+      {
+       "w": 10,
+       "r": 12
+      },
+      {
+       "w": 10,
+       "r": 12
+      }
+     ]
+    }
+   ],
+   "legacyDay": 2,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1748476800002,
+   "day": 0,
+   "dayName": "Legs / Lower Back",
+   "date": "2026-05-28T19:00:00.000Z",
+   "duration": 60,
+   "exercises": [
+    {
+     "name": "Leg Press",
+     "sets": [
+      {
+       "w": 90,
+       "r": 12
+      },
+      {
+       "w": 90,
+       "r": 12
+      },
+      {
+       "w": 90,
+       "r": 12
+      },
+      {
+       "w": 90,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Single-Leg Press",
+     "sets": [
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Booty Booster",
+     "sets": [
+      {
+       "w": 40,
+       "r": 12
+      },
+      {
+       "w": 40,
+       "r": 12
+      },
+      {
+       "w": 40,
+       "r": 12
+      },
+      {
+       "w": 40,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Hoist Leg Curl",
+     "sets": [
+      {
+       "w": 77,
+       "r": 12
+      },
+      {
+       "w": 77,
+       "r": 12
+      },
+      {
+       "w": 77,
+       "r": 12
+      },
+      {
+       "w": 86,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Romanian Deadlift",
+     "sets": [
+      {
+       "w": 50,
+       "r": 10
+      },
+      {
+       "w": 50,
+       "r": 12
+      },
+      {
+       "w": 40,
+       "r": 12
+      },
+      {
+       "w": 40,
+       "r": 12
+      }
+     ]
+    }
+   ],
+   "legacyDay": 3,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1748562660000,
+   "day": 0,
+   "dayName": "Back / Triceps / Rear Delts",
+   "date": "2026-05-29T20:22:00.000Z",
+   "duration": 89,
+   "exercises": [
+    {
+     "name": "Lat Pulldown",
+     "sets": [
+      {
+       "w": 60,
+       "r": 12
+      },
+      {
+       "w": 60,
+       "r": 12
+      },
+      {
+       "w": 60,
+       "r": 12
+      },
+      {
+       "w": 60,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 55 Degree Row",
+     "sets": [
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Low Row",
+     "sets": [
+      {
+       "w": 15,
+       "r": 12
+      },
+      {
+       "w": 15,
+       "r": 12
+      },
+      {
+       "w": 15,
+       "r": 12
+      },
+      {
+       "w": 15,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Cable Face Pull",
+     "sets": [
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 27.5,
+       "r": 12
+      },
+      {
+       "w": 27.5,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Reverse Pec Deck",
+     "sets": [
+      {
+       "w": 35,
+       "r": 12
+      },
+      {
+       "w": 35,
+       "r": 12
+      },
+      {
+       "w": 35,
+       "r": 10
+      },
+      {
+       "w": 35,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Machine Dip",
+     "sets": [
+      {
+       "w": 77,
+       "r": 12
+      },
+      {
+       "w": 77,
+       "r": 12
+      },
+      {
+       "w": 77,
+       "r": 12
+      },
+      {
+       "w": 77,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Overhead Cable Extension",
+     "sets": [
+      {
+       "w": 17.5,
+       "r": 12
+      },
+      {
+       "w": 17.5,
+       "r": 12
+      },
+      {
+       "w": 17.5,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "V-Bar Pushdown",
+     "sets": [
+      {
+       "w": 25,
+       "r": 7
+      },
+      {
+       "w": 22.5,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      }
+     ]
+    }
+   ],
+   "legacyDay": 1,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1748613600000,
+   "day": 0,
+   "dayName": "Chest / Biceps",
+   "date": "2026-05-30T10:00:00.000Z",
+   "exercises": [
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 25.0,
+       "r": 12
+      },
+      {
+       "w": 25.0,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Inner Chest",
+     "sets": [
+      {
+       "w": 35.0,
+       "r": 12
+      },
+      {
+       "w": 40,
+       "r": 12
+      },
+      {
+       "w": 35.0,
+       "r": 12
+      },
+      {
+       "w": 35.0,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Hoist Pec Fly",
+     "sets": [
+      {
+       "w": 47,
+       "r": 12
+      },
+      {
+       "w": 52,
+       "r": 12
+      },
+      {
+       "w": 47,
+       "r": 12
+      },
+      {
+       "w": 47,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Lateral Raise",
+     "sets": [
+      {
+       "w": 35.0,
+       "r": 12
+      },
+      {
+       "w": 35.0,
+       "r": 12
+      },
+      {
+       "w": 35.0,
+       "r": 12
+      },
+      {
+       "w": 35.0,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gymleco Biceps Curl",
+     "sets": [
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Biceps Curl",
+     "sets": [
+      {
+       "w": 32,
+       "r": 12
+      },
+      {
+       "w": 32,
+       "r": 12
+      },
+      {
+       "w": 32,
+       "r": 12
+      },
+      {
+       "w": 32,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Hammer Curl",
+     "sets": [
+      {
+       "w": 10,
+       "r": 12
+      },
+      {
+       "w": 10,
+       "r": 12
+      },
+      {
+       "w": 10,
+       "r": 12
+      },
+      {
+       "w": 10,
+       "r": 12
+      }
+     ]
+    }
+   ],
+   "legacyDay": 2,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1748692800000,
+   "day": 0,
+   "dayName": "Legs",
+   "date": "2026-05-31T12:00:00.000Z",
+   "exercises": [
+    {
+     "name": "Leg Press",
+     "sets": [
+      {
+       "w": 90,
+       "r": 12
+      },
+      {
+       "w": 90,
+       "r": 12
+      },
+      {
+       "w": 90,
+       "r": 12
+      },
+      {
+       "w": 90,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Single-Leg Press",
+     "sets": [
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Booty Booster",
+     "sets": [
+      {
+       "w": 50,
+       "r": 12
+      },
+      {
+       "w": 50,
+       "r": 12
+      },
+      {
+       "w": 50,
+       "r": 12
+      },
+      {
+       "w": 50,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Hoist Leg Curl",
+     "sets": [
+      {
+       "w": 86,
+       "r": 12
+      },
+      {
+       "w": 86,
+       "r": 12
+      },
+      {
+       "w": 86,
+       "r": 12
+      },
+      {
+       "w": 86,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Romanian Deadlift",
+     "sets": [
+      {
+       "w": 50,
+       "r": 12
+      },
+      {
+       "w": 50,
+       "r": 12
+      },
+      {
+       "w": 50,
+       "r": 12
+      },
+      {
+       "w": 50,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Back Extension",
+     "sets": [
+      {
+       "w": 0,
+       "r": 12
+      },
+      {
+       "w": 0,
+       "r": 12
+      },
+      {
+       "w": 0,
+       "r": 12
+      },
+      {
+       "w": 0,
+       "r": 12
+      }
+     ]
+    }
+   ],
+   "legacyDay": 3,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1748779200000,
+   "day": 0,
+   "dayName": "Back / Triceps / Rear Delts",
+   "date": "2026-06-01T10:00:00.000Z",
+   "exercises": [
+    {
+     "name": "Lat Pulldown",
+     "sets": [
+      {
+       "w": 65,
+       "r": 12
+      },
+      {
+       "w": 65,
+       "r": 12
+      },
+      {
+       "w": 65,
+       "r": 12
+      },
+      {
+       "w": 65,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 55 Degree Row",
+     "sets": [
+      {
+       "w": 12.5,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Low Row",
+     "sets": [
+      {
+       "w": 17.5,
+       "r": 12
+      },
+      {
+       "w": 17.5,
+       "r": 12
+      },
+      {
+       "w": 17.5,
+       "r": 12
+      },
+      {
+       "w": 17.5,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Cable Face Pull",
+     "sets": [
+      {
+       "w": 27.5,
+       "r": 12
+      },
+      {
+       "w": 27.5,
+       "r": 12
+      },
+      {
+       "w": 27.5,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Reverse Pec Deck",
+     "sets": [
+      {
+       "w": 35,
+       "r": 12
+      },
+      {
+       "w": 35,
+       "r": 12
+      },
+      {
+       "w": 35,
+       "r": 12
+      },
+      {
+       "w": 35,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Machine Dip",
+     "sets": [
+      {
+       "w": 85,
+       "r": 12
+      },
+      {
+       "w": 85,
+       "r": 12
+      },
+      {
+       "w": 85,
+       "r": 12
+      },
+      {
+       "w": 85,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Overhead Cable Extension",
+     "sets": [
+      {
+       "w": 15,
+       "r": 12
+      },
+      {
+       "w": 15,
+       "r": 12
+      },
+      {
+       "w": 15,
+       "r": 12
+      },
+      {
+       "w": 15,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "V-Bar Pushdown",
+     "sets": [
+      {
+       "w": 22.5,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      }
+     ]
+    }
+   ],
+   "legacyDay": 1,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1748952000000,
+   "day": 0,
+   "dayName": "Chest / Biceps",
+   "date": "2026-06-03T18:00:00.000Z",
+   "exercises": [
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Inner Chest",
+     "sets": [
+      {
+       "w": 45.0,
+       "r": 6
+      },
+      {
+       "w": 40,
+       "r": 6
+      },
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Hoist Pec Fly",
+     "sets": [
+      {
+       "w": 52,
+       "r": 8
+      },
+      {
+       "w": 52,
+       "r": 8
+      },
+      {
+       "w": 52,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Lateral Raise",
+     "sets": [
+      {
+       "w": 40.0,
+       "r": 8
+      },
+      {
+       "w": 40.0,
+       "r": 8
+      },
+      {
+       "w": 40.0,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Biceps Curl",
+     "sets": [
+      {
+       "w": 36,
+       "r": 8
+      },
+      {
+       "w": 36,
+       "r": 8
+      },
+      {
+       "w": 36,
+       "r": 8
+      },
+      {
+       "w": 36,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gymleco Biceps Curl",
+     "sets": [
+      {
+       "w": 22.5,
+       "r": 8
+      },
+      {
+       "w": 22.5,
+       "r": 8
+      },
+      {
+       "w": 22.5,
+       "r": 9
+      }
+     ]
+    },
+    {
+     "name": "Hammer Curl",
+     "sets": [
+      {
+       "w": 12.5,
+       "r": 6
+      },
+      {
+       "w": 10,
+       "r": 8
+      },
+      {
+       "w": 10,
+       "r": 8
+      }
+     ]
+    }
+   ],
+   "legacyDay": 2,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1748995200000,
+   "day": 0,
+   "dayName": "Legs",
+   "date": "2026-06-04T12:00:00.000Z",
+   "exercises": [
+    {
+     "name": "Gym80 Booty Booster",
+     "sets": [
+      {
+       "w": 55,
+       "r": 8
+      },
+      {
+       "w": 70,
+       "r": 8
+      },
+      {
+       "w": 70,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Romanian Deadlift",
+     "sets": [
+      {
+       "w": 50,
+       "r": 8
+      },
+      {
+       "w": 50,
+       "r": 8
+      },
+      {
+       "w": 50,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Leg Press",
+     "sets": [
+      {
+       "w": 105,
+       "r": 8
+      },
+      {
+       "w": 105,
+       "r": 8
+      },
+      {
+       "w": 105,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Single-Leg Press",
+     "sets": [
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Hoist Leg Curl",
+     "sets": [
+      {
+       "w": 95,
+       "r": 8
+      },
+      {
+       "w": 95,
+       "r": 8
+      },
+      {
+       "w": 95,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Back Extension",
+     "sets": [
+      {
+       "w": 0,
+       "r": 12
+      },
+      {
+       "w": 0,
+       "r": 12
+      },
+      {
+       "w": 0,
+       "r": 12
+      }
+     ]
+    }
+   ],
+   "legacyDay": 3,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1749168000000,
+   "day": 0,
+   "dayName": "Back / Triceps / Rear Delts",
+   "date": "2026-06-06T18:00:00.000Z",
+   "exercises": [
+    {
+     "name": "Lat Pulldown",
+     "sets": [
+      {
+       "w": 70,
+       "r": 8
+      },
+      {
+       "w": 70,
+       "r": 8
+      },
+      {
+       "w": 70,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 55 Degree Row",
+     "sets": [
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Low Row",
+     "sets": [
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Cable Face Pull",
+     "sets": [
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Reverse Pec Deck",
+     "sets": [
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 35,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Hoist Dip",
+     "sets": [
+      {
+       "w": 100,
+       "r": 8
+      },
+      {
+       "w": 80,
+       "r": 8
+      },
+      {
+       "w": 80,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Overhead Cable Extension",
+     "sets": [
+      {
+       "w": 15,
+       "r": 8
+      },
+      {
+       "w": 15,
+       "r": 8
+      },
+      {
+       "w": 15,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "V-Bar Pushdown",
+     "sets": [
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 22.5,
+       "r": 8
+      },
+      {
+       "w": 22.5,
+       "r": 8
+      }
+     ]
+    }
+   ],
+   "legacyDay": 1,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1749254400000,
+   "day": 0,
+   "dayName": "Chest / Biceps",
+   "date": "2026-06-07T12:00:00.000Z",
+   "exercises": [
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Inner Chest",
+     "sets": [
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Hoist Pec Fly",
+     "sets": [
+      {
+       "w": 52,
+       "r": 8
+      },
+      {
+       "w": 52,
+       "r": 8
+      },
+      {
+       "w": 52,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Lateral Raise",
+     "sets": [
+      {
+       "w": 40.0,
+       "r": 8
+      },
+      {
+       "w": 40.0,
+       "r": 8
+      },
+      {
+       "w": 40.0,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Biceps Curl",
+     "sets": [
+      {
+       "w": 32,
+       "r": 8
+      },
+      {
+       "w": 32,
+       "r": 8
+      },
+      {
+       "w": 32,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gymleco Biceps Curl",
+     "sets": [
+      {
+       "w": 22.5,
+       "r": 8
+      },
+      {
+       "w": 22.5,
+       "r": 8
+      },
+      {
+       "w": 22.5,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Hammer Curl",
+     "sets": [
+      {
+       "w": 10,
+       "r": 8
+      },
+      {
+       "w": 10,
+       "r": 8
+      },
+      {
+       "w": 10,
+       "r": 8
+      }
+     ]
+    }
+   ],
+   "legacyDay": 2,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1749340800000,
+   "day": 0,
+   "dayName": "Back / Triceps / Rear Delts",
+   "date": "2026-06-09T18:00:00.000Z",
+   "exercises": [
+    {
+     "name": "Lat Pulldown",
+     "sets": [
+      {
+       "w": 70,
+       "r": 8
+      },
+      {
+       "w": 70,
+       "r": 8
+      },
+      {
+       "w": 70,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 55 Degree Row",
+     "sets": [
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Low Row",
+     "sets": [
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Cable Face Pull",
+     "sets": [
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Reverse Pec Deck",
+     "sets": [
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Hoist Dip",
+     "sets": [
+      {
+       "w": 80,
+       "r": 8
+      },
+      {
+       "w": 80,
+       "r": 8
+      },
+      {
+       "w": 80,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Overhead Cable Extension",
+     "sets": [
+      {
+       "w": 17.5,
+       "r": 8
+      },
+      {
+       "w": 17.5,
+       "r": 8
+      },
+      {
+       "w": 15,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "V-Bar Pushdown",
+     "sets": [
+      {
+       "w": 22.5,
+       "r": 8
+      },
+      {
+       "w": 22.5,
+       "r": 8
+      },
+      {
+       "w": 22.5,
+       "r": 8
+      }
+     ]
+    }
+   ],
+   "legacyDay": 1,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1749427200000,
+   "day": 0,
+   "dayName": "Chest / Biceps",
+   "date": "2026-06-10T18:00:00.000Z",
+   "exercises": [
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Inner Chest",
+     "sets": [
+      {
+       "w": 45.0,
+       "r": 8
+      },
+      {
+       "w": 45.0,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Deltoid Fly",
+     "sets": [
+      {
+       "w": 60,
+       "r": 8
+      },
+      {
+       "w": 60,
+       "r": 8
+      },
+      {
+       "w": 60,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Lateral Raise",
+     "sets": [
+      {
+       "w": 40.0,
+       "r": 8
+      },
+      {
+       "w": 40.0,
+       "r": 8
+      },
+      {
+       "w": 40.0,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gymleco Biceps Curl",
+     "sets": [
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Hammer Curl",
+     "sets": [
+      {
+       "w": 10,
+       "r": 8
+      },
+      {
+       "w": 10,
+       "r": 8
+      },
+      {
+       "w": 10,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Biceps Curl",
+     "sets": [
+      {
+       "w": 36,
+       "r": 8
+      },
+      {
+       "w": 32,
+       "r": 8
+      },
+      {
+       "w": 32,
+       "r": 8
+      }
+     ]
+    }
+   ],
+   "legacyDay": 2,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1749816000000,
+   "day": 0,
+   "dayName": "Back / Triceps / Rear Delts",
+   "date": "2026-06-13T11:00:00.000Z",
+   "exercises": [
+    {
+     "name": "Lat Pulldown",
+     "sets": [
+      {
+       "w": 79,
+       "r": 8
+      },
+      {
+       "w": 79,
+       "r": 8
+      },
+      {
+       "w": 79,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 55 Degree Row",
+     "sets": [
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Low Row",
+     "sets": [
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Cable Face Pull",
+     "sets": [
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Reverse Pec Deck",
+     "sets": [
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 6
+      },
+      {
+       "w": 35,
+       "r": 6
+      }
+     ]
+    },
+    {
+     "name": "Hoist Dip",
+     "sets": [
+      {
+       "w": 101,
+       "r": 8
+      },
+      {
+       "w": 101,
+       "r": 8
+      },
+      {
+       "w": 101,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Overhead Cable Extension",
+     "sets": [
+      {
+       "w": 20,
+       "r": 5
+      },
+      {
+       "w": 17.5,
+       "r": 8
+      },
+      {
+       "w": 17.5,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "V-Bar Pushdown",
+     "sets": [
+      {
+       "w": 25,
+       "r": 5
+      },
+      {
+       "w": 22.5,
+       "r": 6
+      },
+      {
+       "w": 25,
+       "r": 8
+      }
+     ]
+    }
+   ],
+   "legacyDay": 1,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1749902400000,
+   "day": 0,
+   "dayName": "Legs",
+   "date": "2026-06-14T11:00:00.000Z",
+   "exercises": [
+    {
+     "name": "Leg Press",
+     "sets": [
+      {
+       "w": 95,
+       "r": 8
+      },
+      {
+       "w": 95,
+       "r": 8
+      },
+      {
+       "w": 95,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Single-Leg Press",
+     "sets": [
+      {
+       "w": 10,
+       "r": 12
+      },
+      {
+       "w": 10,
+       "r": 12
+      },
+      {
+       "w": 10,
+       "r": 12
+      },
+      {
+       "w": 10,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Booty Booster",
+     "sets": [
+      {
+       "w": 75,
+       "r": 8
+      },
+      {
+       "w": 75,
+       "r": 8
+      },
+      {
+       "w": 75,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Hoist Leg Curl",
+     "sets": [
+      {
+       "w": 95,
+       "r": 8
+      },
+      {
+       "w": 95,
+       "r": 8
+      },
+      {
+       "w": 95,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Romanian Deadlift",
+     "sets": [
+      {
+       "w": 50,
+       "r": 8
+      },
+      {
+       "w": 50,
+       "r": 8
+      },
+      {
+       "w": 50,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Back Extension",
+     "sets": [
+      {
+       "w": 0,
+       "r": 8
+      },
+      {
+       "w": 0,
+       "r": 8
+      },
+      {
+       "w": 0,
+       "r": 8
+      }
+     ]
+    }
+   ],
+   "legacyDay": 3,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1749988800000,
+   "day": 0,
+   "dayName": "Chest / Biceps",
+   "date": "2026-06-15T11:00:00.000Z",
+   "exercises": [
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Inner Chest",
+     "sets": [
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 45.0,
+       "r": 8
+      },
+      {
+       "w": 45.0,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Hoist Pec Fly",
+     "sets": [
+      {
+       "w": 61,
+       "r": 8
+      },
+      {
+       "w": 61,
+       "r": 8
+      },
+      {
+       "w": 61,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Lateral Raise",
+     "sets": [
+      {
+       "w": 22.5,
+       "r": 8
+      },
+      {
+       "w": 35.0,
+       "r": 8
+      },
+      {
+       "w": 45.0,
+       "r": 8
+      },
+      {
+       "w": 45.0,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Biceps Curl",
+     "sets": [
+      {
+       "w": 36,
+       "r": 8
+      },
+      {
+       "w": 36,
+       "r": 8
+      },
+      {
+       "w": 36,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gymleco Biceps Curl",
+     "sets": [
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 27.5,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Hammer Curl",
+     "sets": [
+      {
+       "w": 10,
+       "r": 8
+      },
+      {
+       "w": 10,
+       "r": 8
+      },
+      {
+       "w": 10,
+       "r": 8
+      }
+     ]
+    }
+   ],
+   "legacyDay": 2,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1750075200000,
+   "day": 0,
+   "dayName": "Back / Triceps / Rear Delts",
+   "date": "2026-06-16T18:00:00.000Z",
+   "exercises": [
+    {
+     "name": "Lat Pulldown",
+     "sets": [
+      {
+       "w": 80,
+       "r": 8
+      },
+      {
+       "w": 80,
+       "r": 8
+      },
+      {
+       "w": 80,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Single Arm Row",
+     "sets": [
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 55 Degree Row",
+     "sets": [
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Low Row",
+     "sets": [
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Cable Face Pull",
+     "sets": [
+      {
+       "w": 32.5,
+       "r": 8
+      },
+      {
+       "w": 32.5,
+       "r": 8
+      },
+      {
+       "w": 32.5,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Reverse Pec Deck",
+     "sets": [
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Hoist Dip",
+     "sets": [
+      {
+       "w": 90,
+       "r": 8
+      },
+      {
+       "w": 90,
+       "r": 8
+      },
+      {
+       "w": 90,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Overhead Cable Extension",
+     "sets": [
+      {
+       "w": 17.5,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "V-Bar Pushdown",
+     "sets": [
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      }
+     ]
+    }
+   ],
+   "legacyDay": 1,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1750420800000,
+   "day": 0,
+   "dayName": "Chest / Biceps",
+   "date": "2026-06-20T11:00:00.000Z",
+   "exercises": [
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Inner Chest",
+     "sets": [
+      {
+       "w": 45.0,
+       "r": 8
+      },
+      {
+       "w": 45.0,
+       "r": 7
+      },
+      {
+       "w": 45.0,
+       "r": 7
+      }
+     ]
+    },
+    {
+     "name": "Hoist Pec Fly",
+     "sets": [
+      {
+       "w": 61,
+       "r": 8
+      },
+      {
+       "w": 61,
+       "r": 8
+      },
+      {
+       "w": 61,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Lateral Raise",
+     "sets": [
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Biceps Curl",
+     "sets": [
+      {
+       "w": 36,
+       "r": 8
+      },
+      {
+       "w": 36,
+       "r": 8
+      },
+      {
+       "w": 36,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gymleco Biceps Curl",
+     "sets": [
+      {
+       "w": 27.5,
+       "r": 8
+      },
+      {
+       "w": 27.5,
+       "r": 8
+      },
+      {
+       "w": 27.5,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Hammer Curl",
+     "sets": [
+      {
+       "w": 10,
+       "r": 8
+      },
+      {
+       "w": 10,
+       "r": 8
+      },
+      {
+       "w": 10,
+       "r": 8
+      }
+     ]
+    }
+   ],
+   "legacyDay": 2,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1750507200000,
+   "day": 0,
+   "dayName": "Back / Triceps / Rear Delts",
+   "date": "2026-06-21T11:00:00.000Z",
+   "exercises": [
+    {
+     "name": "Lat Pulldown",
+     "sets": [
+      {
+       "w": 88,
+       "r": 8
+      },
+      {
+       "w": 79,
+       "r": 8
+      },
+      {
+       "w": 79,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 55 Degree Row",
+     "sets": [
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Single Arm Row",
+     "sets": [
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Low Row",
+     "sets": [
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Cable Face Pull",
+     "sets": [
+      {
+       "w": 32.5,
+       "r": 8
+      },
+      {
+       "w": 32.5,
+       "r": 8
+      },
+      {
+       "w": 32.5,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Reverse Pec Deck",
+     "sets": [
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Hoist Dip",
+     "sets": [
+      {
+       "w": 100,
+       "r": 8
+      },
+      {
+       "w": 100,
+       "r": 8
+      },
+      {
+       "w": 100,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Overhead Cable Extension",
+     "sets": [
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "V-Bar Pushdown",
+     "sets": [
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      }
+     ]
+    }
+   ],
+   "legacyDay": 1,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1750680000000,
+   "day": 0,
+   "dayName": "Chest / Biceps",
+   "date": "2026-06-23T11:00:00.000Z",
+   "exercises": [
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 22.5,
+       "r": 12
+      },
+      {
+       "w": 22.5,
+       "r": 12
+      },
+      {
+       "w": 22.5,
+       "r": 12
+      },
+      {
+       "w": 22.5,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Inner Chest",
+     "sets": [
+      {
+       "w": 45,
+       "r": 8
+      },
+      {
+       "w": 45,
+       "r": 8
+      },
+      {
+       "w": 45,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Hoist Pec Fly",
+     "sets": [
+      {
+       "w": 61,
+       "r": 8
+      },
+      {
+       "w": 61,
+       "r": 8
+      },
+      {
+       "w": 61,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Lateral Raise",
+     "sets": [
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Biceps Curl",
+     "sets": [
+      {
+       "w": 36,
+       "r": 8
+      },
+      {
+       "w": 36,
+       "r": 8
+      },
+      {
+       "w": 36,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gymleco Biceps Curl",
+     "sets": [
+      {
+       "w": 27.5,
+       "r": 8
+      },
+      {
+       "w": 27.5,
+       "r": 8
+      },
+      {
+       "w": 27.5,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Hammer Curl",
+     "sets": [
+      {
+       "w": 10,
+       "r": 8
+      },
+      {
+       "w": 10,
+       "r": 8
+      },
+      {
+       "w": 12.5,
+       "r": 4
+      },
+      {
+       "w": 10,
+       "r": 4
+      }
+     ]
+    }
+   ],
+   "legacyDay": 2,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1750852800000,
+   "day": 0,
+   "dayName": "Back / Triceps / Rear Delts",
+   "date": "2026-06-25T18:00:00.000Z",
+   "exercises": [
+    {
+     "name": "Lat Pulldown",
+     "sets": [
+      {
+       "w": 79,
+       "r": 8
+      },
+      {
+       "w": 79,
+       "r": 8
+      },
+      {
+       "w": 79,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 55 Degree Row",
+     "sets": [
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Single Arm Row",
+     "sets": [
+      {
+       "w": 64,
+       "r": 8
+      },
+      {
+       "w": 64,
+       "r": 8
+      },
+      {
+       "w": 64,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Low Row",
+     "sets": [
+      {
+       "w": 64,
+       "r": 8
+      },
+      {
+       "w": 64,
+       "r": 8
+      },
+      {
+       "w": 64,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Cable Face Pull",
+     "sets": [
+      {
+       "w": 32.5,
+       "r": 8
+      },
+      {
+       "w": 32.5,
+       "r": 8
+      },
+      {
+       "w": 32.5,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Reverse Pec Deck",
+     "sets": [
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Machine Dip",
+     "sets": [
+      {
+       "w": 101,
+       "r": 8
+      },
+      {
+       "w": 101,
+       "r": 8
+      },
+      {
+       "w": 101,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Overhead Cable Extension",
+     "sets": [
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "V-Bar Pushdown",
+     "sets": [
+      {
+       "w": 27.5,
+       "r": 8
+      },
+      {
+       "w": 27.5,
+       "r": 8
+      },
+      {
+       "w": 27.5,
+       "r": 8
+      }
+     ]
+    }
+   ],
+   "legacyDay": 1,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1750939200000,
+   "day": 0,
+   "dayName": "Chest / Biceps",
+   "date": "2026-06-26T18:00:00.000Z",
+   "exercises": [
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Inner Chest",
+     "sets": [
+      {
+       "w": 50,
+       "r": 6
+      },
+      {
+       "w": 45,
+       "r": 8
+      },
+      {
+       "w": 45,
+       "r": 6
+      }
+     ]
+    },
+    {
+     "name": "Hoist Pec Fly",
+     "sets": [
+      {
+       "w": 70,
+       "r": 8
+      },
+      {
+       "w": 71,
+       "r": 4
+      },
+      {
+       "w": 61,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Lateral Raise",
+     "sets": [
+      {
+       "w": 45,
+       "r": 8
+      },
+      {
+       "w": 45,
+       "r": 8
+      },
+      {
+       "w": 45,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Biceps Curl",
+     "sets": [
+      {
+       "w": 36,
+       "r": 8
+      },
+      {
+       "w": 36,
+       "r": 8
+      },
+      {
+       "w": 36,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gymleco Biceps Curl",
+     "sets": [
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Hammer Curl",
+     "sets": [
+      {
+       "w": 12.5,
+       "r": 4
+      },
+      {
+       "w": 10,
+       "r": 8
+      },
+      {
+       "w": 10,
+       "r": 8
+      }
+     ]
+    }
+   ],
+   "legacyDay": 2,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1751112000000,
+   "day": 0,
+   "dayName": "Back / Triceps / Rear Delts",
+   "date": "2026-06-28T18:00:00.000Z",
+   "exercises": [
+    {
+     "name": "Lat Pulldown",
+     "sets": [
+      {
+       "w": 79,
+       "r": 8
+      },
+      {
+       "w": 79,
+       "r": 8
+      },
+      {
+       "w": 79,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 55 Degree Row",
+     "sets": [
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Single Arm Row",
+     "sets": [
+      {
+       "w": 64,
+       "r": 8
+      },
+      {
+       "w": 64,
+       "r": 8
+      },
+      {
+       "w": 64,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Low Row",
+     "sets": [
+      {
+       "w": 64,
+       "r": 8
+      },
+      {
+       "w": 64,
+       "r": 8
+      },
+      {
+       "w": 64,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Cable Face Pull",
+     "sets": [
+      {
+       "w": 32.5,
+       "r": 8
+      },
+      {
+       "w": 32.5,
+       "r": 8
+      },
+      {
+       "w": 32.5,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Reverse Pec Deck",
+     "sets": [
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Overhead Cable Extension",
+     "sets": [
+      {
+       "w": 22.5,
+       "r": 8
+      },
+      {
+       "w": 22.5,
+       "r": 8
+      },
+      {
+       "w": 22.5,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Machine Dip",
+     "sets": [
+      {
+       "w": 101,
+       "r": 8
+      },
+      {
+       "w": 85,
+       "r": 8
+      },
+      {
+       "w": 85,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "V-Bar Pushdown",
+     "sets": [
+      {
+       "w": 27.5,
+       "r": 8
+      },
+      {
+       "w": 27.5,
+       "r": 8
+      },
+      {
+       "w": 27.5,
+       "r": 8
+      }
+     ]
+    }
+   ],
+   "legacyDay": 1,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1751371200000,
+   "day": 0,
+   "dayName": "Legs",
+   "date": "2026-07-01T11:00:00.000Z",
+   "exercises": [
+    {
+     "name": "Leg Press",
+     "sets": [
+      {
+       "w": 100,
+       "r": 8
+      },
+      {
+       "w": 100,
+       "r": 8
+      },
+      {
+       "w": 100,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Single-Leg Press",
+     "sets": [
+      {
+       "w": 10,
+       "r": 8
+      },
+      {
+       "w": 10,
+       "r": 8
+      },
+      {
+       "w": 10,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Booty Booster",
+     "sets": [
+      {
+       "w": 90,
+       "r": 8
+      },
+      {
+       "w": 90,
+       "r": 8
+      },
+      {
+       "w": 90,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Hoist Leg Curl",
+     "sets": [
+      {
+       "w": 104,
+       "r": 8
+      },
+      {
+       "w": 104,
+       "r": 8
+      },
+      {
+       "w": 104,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Romanian Deadlift",
+     "sets": [
+      {
+       "w": 50,
+       "r": 8
+      },
+      {
+       "w": 50,
+       "r": 8
+      },
+      {
+       "w": 50,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Back Extension",
+     "sets": [
+      {
+       "w": 0,
+       "r": 8
+      },
+      {
+       "w": 0,
+       "r": 8
+      },
+      {
+       "w": 0,
+       "r": 8
+      }
+     ]
+    }
+   ],
+   "legacyDay": 3,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1751544000000,
+   "day": 0,
+   "dayName": "Chest / Biceps",
+   "date": "2026-07-03T11:00:00.000Z",
+   "exercises": [
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Inner Chest",
+     "sets": [
+      {
+       "w": 45,
+       "r": 6
+      },
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Hoist Pec Fly",
+     "sets": [
+      {
+       "w": 61,
+       "r": 8
+      },
+      {
+       "w": 61,
+       "r": 8
+      },
+      {
+       "w": 61,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Lateral Raise",
+     "sets": [
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Biceps Curl",
+     "sets": [
+      {
+       "w": 36,
+       "r": 8
+      },
+      {
+       "w": 36,
+       "r": 8
+      },
+      {
+       "w": 36,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gymleco Biceps Curl",
+     "sets": [
+      {
+       "w": 25,
+       "r": 6
+      },
+      {
+       "w": 22.5,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Hammer Curl",
+     "sets": [
+      {
+       "w": 12.5,
+       "r": 5
+      },
+      {
+       "w": 10,
+       "r": 3
+      },
+      {
+       "w": 12.5,
+       "r": 5
+      },
+      {
+       "w": 10,
+       "r": 3
+      },
+      {
+       "w": 12.5,
+       "r": 5
+      },
+      {
+       "w": 10,
+       "r": 3
+      }
+     ]
+    }
+   ],
+   "legacyDay": 2,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1751716800000,
+   "day": 0,
+   "dayName": "Back / Triceps / Rear Delts",
+   "date": "2026-07-05T11:00:00.000Z",
+   "exercises": [
+    {
+     "name": "Lat Pulldown",
+     "sets": [
+      {
+       "w": 79,
+       "r": 8
+      },
+      {
+       "w": 79,
+       "r": 8
+      },
+      {
+       "w": 79,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Single Arm Row",
+     "sets": [
+      {
+       "w": 64,
+       "r": 8
+      },
+      {
+       "w": 64,
+       "r": 8
+      },
+      {
+       "w": 64,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Low Row",
+     "sets": [
+      {
+       "w": 64,
+       "r": 8
+      },
+      {
+       "w": 64,
+       "r": 8
+      },
+      {
+       "w": 64,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 55 Degree Row",
+     "sets": [
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Cable Face Pull",
+     "sets": [
+      {
+       "w": 35,
+       "r": 8
+      },
+      {
+       "w": 35,
+       "r": 8
+      },
+      {
+       "w": 35,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Reverse Pec Deck",
+     "sets": [
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Overhead Cable Extension",
+     "sets": [
+      {
+       "w": 22.5,
+       "r": 8
+      },
+      {
+       "w": 22.5,
+       "r": 8
+      },
+      {
+       "w": 22.5,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "V-Bar Pushdown",
+     "sets": [
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Machine Dip",
+     "sets": [
+      {
+       "w": 69,
+       "r": 8
+      },
+      {
+       "w": 69,
+       "r": 8
+      },
+      {
+       "w": 69,
+       "r": 8
+      }
+     ]
+    }
+   ],
+   "legacyDay": 1,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1751846400000,
+   "day": 0,
+   "dayName": "Legs",
+   "date": "2026-07-06T11:00:00.000Z",
+   "exercises": [
+    {
+     "name": "Leg Press",
+     "sets": [
+      {
+       "w": 110,
+       "r": 8
+      },
+      {
+       "w": 110,
+       "r": 8
+      },
+      {
+       "w": 110,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Single-Leg Press",
+     "sets": [
+      {
+       "w": 10,
+       "r": 8
+      },
+      {
+       "w": 10,
+       "r": 8
+      },
+      {
+       "w": 10,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Booty Booster",
+     "sets": [
+      {
+       "w": 100,
+       "r": 8
+      },
+      {
+       "w": 100,
+       "r": 8
+      },
+      {
+       "w": 100,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Hoist Leg Curl",
+     "sets": [
+      {
+       "w": 113,
+       "r": 8
+      },
+      {
+       "w": 113,
+       "r": 8
+      },
+      {
+       "w": 113,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Romanian Deadlift",
+     "sets": [
+      {
+       "w": 50,
+       "r": 8
+      },
+      {
+       "w": 50,
+       "r": 8
+      },
+      {
+       "w": 50,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Back Extension",
+     "sets": [
+      {
+       "w": 0,
+       "r": 8
+      },
+      {
+       "w": 0,
+       "r": 8
+      },
+      {
+       "w": 0,
+       "r": 8
+      }
+     ]
+    }
+   ],
+   "legacyDay": 3,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1752062400000,
+   "day": 0,
+   "dayName": "Chest / Biceps",
+   "date": "2026-07-09T18:00:00.000Z",
+   "exercises": [
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Inner Chest",
+     "sets": [
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Hoist Pec Fly",
+     "sets": [
+      {
+       "w": 61,
+       "r": 8
+      },
+      {
+       "w": 61,
+       "r": 8
+      },
+      {
+       "w": 61,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Shoulder Press",
+     "sets": [
+      {
+       "w": 27,
+       "r": 8
+      },
+      {
+       "w": 27,
+       "r": 8
+      },
+      {
+       "w": 27,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Lateral Raise",
+     "sets": [
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Biceps Curl",
+     "sets": [
+      {
+       "w": 36,
+       "r": 8
+      },
+      {
+       "w": 36,
+       "r": 8
+      },
+      {
+       "w": 36,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gymleco Biceps Curl",
+     "sets": [
+      {
+       "w": 17.5,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 22.5,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Hammer Curl",
+     "sets": [
+      {
+       "w": 12.5,
+       "r": 4
+      },
+      {
+       "w": 10,
+       "r": 4
+      },
+      {
+       "w": 12.5,
+       "r": 4
+      },
+      {
+       "w": 10,
+       "r": 4
+      },
+      {
+       "w": 10,
+       "r": 8
+      }
+     ]
+    }
+   ],
+   "legacyDay": 2,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1752235200000,
+   "day": 0,
+   "dayName": "Back / Triceps / Rear Delts",
+   "date": "2026-07-11T11:00:00.000Z",
+   "exercises": [
+    {
+     "name": "Lat Pulldown",
+     "sets": [
+      {
+       "w": 79,
+       "r": 8
+      },
+      {
+       "w": 79,
+       "r": 8
+      },
+      {
+       "w": 79,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 55 Degree Row",
+     "sets": [
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 35,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Single Arm Row",
+     "sets": [
+      {
+       "w": 59,
+       "r": 8
+      },
+      {
+       "w": 59,
+       "r": 8
+      },
+      {
+       "w": 59,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Low Row",
+     "sets": [
+      {
+       "w": 59,
+       "r": 8
+      },
+      {
+       "w": 59,
+       "r": 8
+      },
+      {
+       "w": 59,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Cable Face Pull",
+     "sets": [
+      {
+       "w": 35,
+       "r": 8
+      },
+      {
+       "w": 35,
+       "r": 8
+      },
+      {
+       "w": 35,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Reverse Pec Deck",
+     "sets": [
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Overhead Cable Extension",
+     "sets": [
+      {
+       "w": 22.5,
+       "r": 8
+      },
+      {
+       "w": 22.5,
+       "r": 8
+      },
+      {
+       "w": 22.5,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "V-Bar Pushdown",
+     "sets": [
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Machine Dip",
+     "sets": [
+      {
+       "w": 69,
+       "r": 8
+      },
+      {
+       "w": 69,
+       "r": 8
+      },
+      {
+       "w": 69,
+       "r": 8
+      }
+     ]
+    }
+   ],
+   "legacyDay": 1,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1752321600000,
+   "day": 0,
+   "dayName": "Chest / Biceps",
+   "date": "2026-07-12T14:00:00.000Z",
+   "exercises": [
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 27.5,
+       "r": 12
+      },
+      {
+       "w": 27.5,
+       "r": 12
+      },
+      {
+       "w": 28.5,
+       "r": 13
+      },
+      {
+       "w": 28.5,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Decline Chest Press",
+     "sets": [
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Inner Chest",
+     "sets": [
+      {
+       "w": 45,
+       "r": 7
+      },
+      {
+       "w": 41,
+       "r": 8
+      },
+      {
+       "w": 41,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Hoist Pec Fly",
+     "sets": [
+      {
+       "w": 61,
+       "r": 8
+      },
+      {
+       "w": 61,
+       "r": 8
+      },
+      {
+       "w": 61,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Shoulder Press",
+     "sets": [
+      {
+       "w": 32,
+       "r": 8
+      },
+      {
+       "w": 32,
+       "r": 8
+      },
+      {
+       "w": 32,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Lateral Raise",
+     "sets": [
+      {
+       "w": 35,
+       "r": 8
+      },
+      {
+       "w": 35,
+       "r": 8
+      },
+      {
+       "w": 35,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Biceps Curl",
+     "sets": [
+      {
+       "w": 36,
+       "r": 8
+      },
+      {
+       "w": 41,
+       "r": 8
+      },
+      {
+       "w": 41,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gymleco Biceps Curl",
+     "sets": [
+      {
+       "w": 22.5,
+       "r": 12
+      },
+      {
+       "w": 22.5,
+       "r": 12
+      },
+      {
+       "w": 22.5,
+       "r": 12
+      },
+      {
+       "w": 22.5,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Hammer Curl",
+     "sets": [
+      {
+       "w": 12.5,
+       "r": 8
+      },
+      {
+       "w": 12.5,
+       "r": 8
+      },
+      {
+       "w": 12.5,
+       "r": 8
+      }
+     ]
+    }
+   ],
+   "legacyDay": 2,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1752408000000,
+   "day": 0,
+   "dayName": "Legs",
+   "date": "2026-07-13T18:00:00.000Z",
+   "exercises": [
+    {
+     "name": "Gym80 Pivot Leg Press",
+     "sets": [
+      {
+       "w": 15,
+       "r": 8
+      },
+      {
+       "w": 15,
+       "r": 8
+      },
+      {
+       "w": 15,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Single-Leg Press (Pivot)",
+     "sets": [
+      {
+       "w": 15,
+       "r": 12
+      },
+      {
+       "w": 15,
+       "r": 12
+      },
+      {
+       "w": 15,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Booty Booster",
+     "sets": [
+      {
+       "w": 105,
+       "r": 8
+      },
+      {
+       "w": 105,
+       "r": 8
+      },
+      {
+       "w": 105,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Hoist Leg Curl",
+     "sets": [
+      {
+       "w": 113,
+       "r": 8
+      },
+      {
+       "w": 113,
+       "r": 8
+      },
+      {
+       "w": 113,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Romanian Deadlift",
+     "sets": [
+      {
+       "w": 55,
+       "r": 8
+      },
+      {
+       "w": 55,
+       "r": 8
+      },
+      {
+       "w": 55,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Back Extension",
+     "sets": [
+      {
+       "w": 0,
+       "r": 8
+      },
+      {
+       "w": 0,
+       "r": 8
+      },
+      {
+       "w": 0,
+       "r": 8
+      }
+     ]
+    }
+   ],
+   "legacyDay": 3,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1752580800000,
+   "day": 0,
+   "dayName": "Back / Triceps / Rear Delts",
+   "date": "2026-07-15T17:00:00.000Z",
+   "exercises": [
+    {
+     "name": "Lat Pulldown",
+     "sets": [
+      {
+       "w": 88,
+       "r": 3
+      },
+      {
+       "w": 79,
+       "r": 8
+      },
+      {
+       "w": 79,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 55 Degree Row",
+     "sets": [
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Incline Row Combo",
+     "sets": [
+      {
+       "w": 125,
+       "r": 8
+      },
+      {
+       "w": 149,
+       "r": 4
+      },
+      {
+       "w": 141,
+       "r": 8
+      },
+      {
+       "w": 141,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Single Arm Row (pulley)",
+     "sets": [
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Cable Face Pull",
+     "sets": [
+      {
+       "w": 37.5,
+       "r": 8
+      },
+      {
+       "w": 35,
+       "r": 8
+      },
+      {
+       "w": 35,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Pec Fly",
+     "sets": [
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Deltoid Fly (Rear)",
+     "sets": [
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Overhead Cable Extension",
+     "sets": [
+      {
+       "w": 22.5,
+       "r": 8
+      },
+      {
+       "w": 22.5,
+       "r": 8
+      },
+      {
+       "w": 22.5,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "V-Bar Pushdown",
+     "sets": [
+      {
+       "w": 27.5,
+       "r": 8
+      },
+      {
+       "w": 27.5,
+       "r": 8
+      },
+      {
+       "w": 27.5,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Machine Dip",
+     "sets": [
+      {
+       "w": 90,
+       "r": 8
+      },
+      {
+       "w": 90,
+       "r": 8
+      },
+      {
+       "w": 70,
+       "r": 8
+      },
+      {
+       "w": 70,
+       "r": 8
+      }
+     ]
+    }
+   ],
+   "legacyDay": 1,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1752840000000,
+   "day": 0,
+   "dayName": "Chest / Biceps",
+   "date": "2026-07-18T12:00:00.000Z",
+   "exercises": [
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 35,
+       "r": 8
+      },
+      {
+       "w": 35,
+       "r": 8
+      },
+      {
+       "w": 35,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Decline Chest Press",
+     "sets": [
+      {
+       "w": 32.5,
+       "r": 8
+      },
+      {
+       "w": 32.5,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Inner Chest",
+     "sets": [
+      {
+       "w": 42.5,
+       "r": 8
+      },
+      {
+       "w": 42.5,
+       "r": 8
+      },
+      {
+       "w": 42.5,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Hoist Pec Fly",
+     "sets": [
+      {
+       "w": 70,
+       "r": 8
+      },
+      {
+       "w": 70,
+       "r": 8
+      },
+      {
+       "w": 70,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Shoulder Press",
+     "sets": [
+      {
+       "w": 32,
+       "r": 8
+      },
+      {
+       "w": 32,
+       "r": 8
+      },
+      {
+       "w": 32,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Lateral Raise",
+     "sets": [
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Biceps Curl",
+     "sets": [
+      {
+       "w": 41,
+       "r": 8
+      },
+      {
+       "w": 41,
+       "r": 8
+      },
+      {
+       "w": 41,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Hoist Preacher Curl",
+     "sets": [
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Hammer Curl",
+     "sets": [
+      {
+       "w": 12.5,
+       "r": 6
+      },
+      {
+       "w": 10,
+       "r": 2
+      },
+      {
+       "w": 12.5,
+       "r": 8
+      },
+      {
+       "w": 10,
+       "r": 8
+      }
+     ]
+    }
+   ],
+   "legacyDay": 2,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1784745000000,
+   "day": 0,
+   "dayName": "Chest / Biceps",
+   "date": "2026-07-22T18:30:00.000Z",
+   "exercises": [
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 35,
+       "r": 8
+      },
+      {
+       "w": 35,
+       "r": 12
+      },
+      {
+       "w": 35,
+       "r": 12
+      },
+      {
+       "w": 35,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Decline Chest Press",
+     "sets": [
+      {
+       "w": 32.5,
+       "r": 8
+      },
+      {
+       "w": 32.5,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Inner Chest",
+     "sets": [
+      {
+       "w": 45,
+       "r": 8
+      },
+      {
+       "w": 45,
+       "r": 8
+      },
+      {
+       "w": 45,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Hoist Pec Fly",
+     "sets": [
+      {
+       "w": 79,
+       "r": 8
+      },
+      {
+       "w": 72.5,
+       "r": 8
+      },
+      {
+       "w": 72.5,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Shoulder Press",
+     "sets": [
+      {
+       "w": 32,
+       "r": 12
+      },
+      {
+       "w": 32,
+       "r": 12
+      },
+      {
+       "w": 32,
+       "r": 12
+      },
+      {
+       "w": 32,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Lateral Raise",
+     "sets": [
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Biceps Curl",
+     "sets": [
+      {
+       "w": 41,
+       "r": 8
+      },
+      {
+       "w": 41,
+       "r": 8
+      },
+      {
+       "w": 41,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gymleco Biceps Curl",
+     "sets": [
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Hammer Curl",
+     "sets": [
+      {
+       "w": 12.5,
+       "r": 8
+      },
+      {
+       "w": 12.5,
+       "r": 8
+      },
+      {
+       "w": 12.5,
+       "r": 8
+      }
+     ]
+    }
+   ],
+   "legacyDay": 2,
+   "programme": "Body-Part Split (3 day)",
+   "location": "Sanctum",
+   "source": "sanctum-legacy"
+  },
+  {
+   "id": 1774483200000,
+   "day": 0,
+   "dayName": "Back / Triceps / Rear Delts",
+   "date": "2026-07-26T19:00:00.000Z",
+   "location": "Hotel gym, Shanghai",
+   "exercises": [
+    {
+     "name": "Low Row (Technogym)",
+     "sets": [
+      {
+       "w": 70,
+       "r": 8
+      },
+      {
+       "w": 70,
+       "r": 8
+      },
+      {
+       "w": 70,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Lat Pulldown (Wide Grip)",
+     "sets": [
+      {
+       "w": 50,
+       "r": 8
+      },
+      {
+       "w": 50,
+       "r": 8
+      },
+      {
+       "w": 50,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Lat Pulldown (V-Bar)",
+     "sets": [
+      {
+       "w": 60,
+       "r": 8
+      },
+      {
+       "w": 60,
+       "r": 8
+      },
+      {
+       "w": 60,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Single Arm Row (pulley)",
+     "sets": [
+      {
+       "w": 21.75,
+       "r": 8
+      },
+      {
+       "w": 21.75,
+       "r": 8
+      },
+      {
+       "w": 21.75,
+       "r": 8
+      }
+     ],
+     "note": "each arm"
+    },
+    {
+     "name": "Cable Face Pull",
+     "sets": [
+      {
+       "w": 36.75,
+       "r": 8
+      },
+      {
+       "w": 36.75,
+       "r": 8
+      },
+      {
+       "w": 36.75,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Cable Reverse Fly",
+     "sets": [
+      {
+       "w": 3.5,
+       "r": 8
+      },
+      {
+       "w": 2.5,
+       "r": 12
+      },
+      {
+       "w": 2.5,
+       "r": 12
+      }
+     ],
+     "note": "sets 2-3 to failure"
+    },
+    {
+     "name": "Rope Pushdown",
+     "sets": [
+      {
+       "w": 18.75,
+       "r": 8
+      },
+      {
+       "w": 18.75,
+       "r": 8
+      },
+      {
+       "w": 18.75,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Overhead Rope Extension",
+     "sets": [
+      {
+       "w": 16.75,
+       "r": 8
+      },
+      {
+       "w": 16.75,
+       "r": 8
+      },
+      {
+       "w": 16.75,
+       "r": 8
+      }
+     ],
+     "note": "full ROM"
+    }
+   ],
+   "legacyDay": 1,
+   "source": "hotel"
+  },
+  {
+   "id": 1774569600000,
+   "day": 0,
+   "dayName": "Chest / Biceps",
+   "date": "2026-07-27T19:00:00.000Z",
+   "location": "Hotel gym, Shanghai",
+   "exercises": [
+    {
+     "name": "Chest Press (Technogym)",
+     "sets": [
+      {
+       "w": 40,
+       "r": 12
+      },
+      {
+       "w": 40,
+       "r": 12
+      },
+      {
+       "w": 40,
+       "r": 12
+      }
+     ],
+     "note": "40 is max loadable into start position unassisted"
+    },
+    {
+     "name": "Incline DB Press",
+     "sets": [
+      {
+       "w": 14,
+       "r": 8
+      },
+      {
+       "w": 14,
+       "r": 8
+      },
+      {
+       "w": 14,
+       "r": 8
+      },
+      {
+       "w": 16,
+       "r": 8
+      }
+     ],
+     "note": "14 good ROM; 16 set poor ROM"
+    },
+    {
+     "name": "Cable Fly (low-to-high)",
+     "sets": [
+      {
+       "w": 5,
+       "r": 8
+      },
+      {
+       "w": 5,
+       "r": 8
+      },
+      {
+       "w": 5,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Shoulder Press (Technogym)",
+     "sets": [
+      {
+       "w": 35,
+       "r": 8
+      },
+      {
+       "w": 35,
+       "r": 8
+      },
+      {
+       "w": 35,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "DB Lateral Raise",
+     "sets": [
+      {
+       "w": 6,
+       "r": 12
+      },
+      {
+       "w": 6,
+       "r": 12
+      },
+      {
+       "w": 6,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "DB Incline Curl",
+     "sets": [
+      {
+       "w": 12,
+       "r": 8
+      },
+      {
+       "w": 12,
+       "r": 8
+      },
+      {
+       "w": 12,
+       "r": 4
+      },
+      {
+       "w": 10,
+       "r": 4
+      }
+     ],
+     "note": "last two sets to failure"
+    },
+    {
+     "name": "Hammer Curl",
+     "sets": [
+      {
+       "w": 12.5,
+       "r": 12
+      },
+      {
+       "w": 12.5,
+       "r": 12
+      },
+      {
+       "w": 12.5,
+       "r": 12
+      }
+     ]
+    }
+   ],
+   "legacyDay": 2,
+   "source": "hotel"
+  },
+  {
+   "id": 1785945600000,
+   "day": 0,
+   "dayName": "Full Body",
+   "date": "2026-08-01T14:00:00.000Z",
+   "location": "Hotel gym, Xi'an",
+   "exercises": [
+    {
+     "name": "Lat Pulldown",
+     "sets": [
+      {
+       "w": 52,
+       "r": 8
+      },
+      {
+       "w": 52,
+       "r": 8
+      },
+      {
+       "w": 52,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Chest Press",
+     "sets": [
+      {
+       "w": 59,
+       "r": 8
+      },
+      {
+       "w": 59,
+       "r": 8
+      },
+      {
+       "w": 59,
+       "r": 8
+      },
+      {
+       "w": 59,
+       "r": 8
+      }
+     ],
+     "note": "foot-assist lever required to reach start position"
+    },
+    {
+     "name": "Smith Machine RDL",
+     "sets": [
+      {
+       "w": 40,
+       "r": 12
+      },
+      {
+       "w": 40,
+       "r": 12
+      },
+      {
+       "w": 45,
+       "r": 12
+      },
+      {
+       "w": 45,
+       "r": 12
+      }
+     ],
+     "note": "no groin pain"
+    },
+    {
+     "name": "Shoulder Press",
+     "sets": [
+      {
+       "w": 39,
+       "r": 12
+      },
+      {
+       "w": 39,
+       "r": 12
+      },
+      {
+       "w": 39,
+       "r": 12
+      },
+      {
+       "w": 39,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Seated Cable Row",
+     "sets": [
+      {
+       "w": 46,
+       "r": 12
+      },
+      {
+       "w": 46,
+       "r": 12
+      },
+      {
+       "w": 46,
+       "r": 12
+      },
+      {
+       "w": 46,
+       "r": 12
+      }
+     ],
+     "note": "46kg each side"
+    },
+    {
+     "name": "Leg Extension",
+     "sets": [
+      {
+       "w": 73,
+       "r": 12
+      },
+      {
+       "w": 93,
+       "r": 8
+      },
+      {
+       "w": 93,
+       "r": 8
+      },
+      {
+       "w": 93,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Cable Curl",
+     "sets": [
+      {
+       "w": 32,
+       "r": 12
+      },
+      {
+       "w": 32,
+       "r": 12
+      },
+      {
+       "w": 32,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Overhead Rope Extension",
+     "sets": [
+      {
+       "w": 22.5,
+       "r": 8
+      },
+      {
+       "w": 22.5,
+       "r": 8
+      },
+      {
+       "w": 22.5,
+       "r": 8
+      }
+     ]
+    }
+   ],
+   "legacyDay": 0,
+   "source": "hotel",
+   "notes": "Precor kit. Training every 3-4 days while travelling. Groin issue - avoided heavy/wide-stance leg work."
+  },
+  {
+   "id": 1786118400000,
+   "day": 0,
+   "dayName": "Full Body",
+   "date": "2026-08-03T14:00:00.000Z",
+   "location": "Hotel gym, Xi'an",
+   "exercises": [
+    {
+     "name": "Smith Machine Bench Press",
+     "sets": [
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 45,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      }
+     ],
+     "note": "45 partial ROM - could not reach chest. 40 = working weight, full ROM"
+    },
+    {
+     "name": "Single Arm Row (pulley)",
+     "sets": [
+      {
+       "w": 23,
+       "r": 12
+      },
+      {
+       "w": 27,
+       "r": 12
+      },
+      {
+       "w": 27,
+       "r": 12
+      },
+      {
+       "w": 27,
+       "r": 12
+      }
+     ],
+     "note": "each arm"
+    },
+    {
+     "name": "Incline DB Press",
+     "sets": [
+      {
+       "w": 14,
+       "r": 12
+      },
+      {
+       "w": 16,
+       "r": 8
+      },
+      {
+       "w": 16,
+       "r": 8
+      },
+      {
+       "w": 16,
+       "r": 8
+      }
+     ],
+     "note": "16kg clean ROM - failed at this weight 27 Jul"
+    },
+    {
+     "name": "Smith Machine Shrug",
+     "sets": [
+      {
+       "w": 60,
+       "r": 12
+      },
+      {
+       "w": 70,
+       "r": 12
+      },
+      {
+       "w": 70,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Leg Curl",
+     "sets": [
+      {
+       "w": 73,
+       "r": 8
+      },
+      {
+       "w": 73,
+       "r": 8
+      },
+      {
+       "w": 73,
+       "r": 8
+      }
+     ],
+     "note": "first hamstring baseline"
+    },
+    {
+     "name": "Hammer Curl",
+     "sets": [
+      {
+       "w": 12.5,
+       "r": 8
+      },
+      {
+       "w": 12.5,
+       "r": 8
+      },
+      {
+       "w": 12.5,
+       "r": 8
+      }
+     ],
+     "note": "to failure"
+    },
+    {
+     "name": "Rope Pushdown",
+     "sets": [
+      {
+       "w": 32,
+       "r": 8
+      },
+      {
+       "w": 32,
+       "r": 8
+      },
+      {
+       "w": 32,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Abdominal Machine",
+     "sets": [
+      {
+       "w": 45,
+       "r": 8
+      },
+      {
+       "w": 45,
+       "r": 8
+      },
+      {
+       "w": 45,
+       "r": 8
+      }
+     ]
+    }
+   ],
+   "legacyDay": 0,
+   "source": "hotel",
+   "notes": "Precor kit. 48h after previous session. Cable fly skipped - machine occupied."
+  },
+  {
+   "id": 1786291200000,
+   "day": 0,
+   "dayName": "Chest / Biceps / Shoulders",
+   "date": "2026-08-05T11:00:00.000Z",
+   "location": "Fairmont Beijing (Willow Stream) - Technogym",
+   "exercises": [
+    {
+     "name": "Chest Press (Technogym)",
+     "sets": [
+      {
+       "w": 55,
+       "r": 8
+      },
+      {
+       "w": 60,
+       "r": 8
+      },
+      {
+       "w": 60,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Cable Fly (low-to-high)",
+     "sets": [
+      {
+       "w": 5,
+       "r": 8
+      },
+      {
+       "w": 5,
+       "r": 8
+      },
+      {
+       "w": 5,
+       "r": 8
+      }
+     ],
+     "note": "5kg each side"
+    },
+    {
+     "name": "Incline DB Press",
+     "sets": [
+      {
+       "w": 18,
+       "r": 5
+      },
+      {
+       "w": 16,
+       "r": 8
+      },
+      {
+       "w": 16,
+       "r": 8
+      }
+     ],
+     "note": "18kg failed at 5; 16kg to failure at 8"
+    },
+    {
+     "name": "Shoulder Press (Technogym)",
+     "sets": [
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      }
+     ],
+     "note": "PB - up from 32 at Sanctum"
+    },
+    {
+     "name": "DB Lateral Raise",
+     "sets": [
+      {
+       "w": 6,
+       "r": 8
+      },
+      {
+       "w": 6,
+       "r": 8
+      },
+      {
+       "w": 6,
+       "r": 8
+      }
+     ],
+     "note": "increase to 8kg next session"
+    },
+    {
+     "name": "EZ Bar Curl",
+     "sets": [
+      {
+       "w": 19.5,
+       "r": 10
+      },
+      {
+       "w": 19.5,
+       "r": 10
+      },
+      {
+       "w": 19.5,
+       "r": 10
+      }
+     ],
+     "note": "7kg bar + 6.25/side; heavier first attempt failed at 6 with poor ROM"
+    },
+    {
+     "name": "DB Incline Curl",
+     "sets": [
+      {
+       "w": 12,
+       "r": 4
+      },
+      {
+       "w": 10,
+       "r": 4
+      }
+     ],
+     "note": "biceps pre-fatigued by EZ curls"
+    }
+   ],
+   "legacyDay": 2,
+   "source": "hotel",
+   "notes": "Right mid-back soreness (rhomboid area, medial to right scapula) onset during session - hammer curls skipped. Back day deferred 48h."
+  },
+  {
+   "id": 1786377600000,
+   "day": 0,
+   "dayName": "Legs",
+   "date": "2026-08-06T16:00:00.000Z",
+   "location": "Fairmont Beijing (Willow Stream) - Technogym",
+   "exercises": [
+    {
+     "name": "Leg Extension",
+     "sets": [
+      {
+       "w": 80,
+       "r": 8
+      },
+      {
+       "w": 80,
+       "r": 8
+      },
+      {
+       "w": 80,
+       "r": 8
+      }
+     ],
+     "note": "machine max weight - not a strength limit (93 in Xi'an)"
+    },
+    {
+     "name": "Kinesis Squat",
+     "sets": [
+      {
+       "w": 12,
+       "r": 8
+      },
+      {
+       "w": 12,
+       "r": 8
+      },
+      {
+       "w": 12,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Leg Curl",
+     "sets": [
+      {
+       "w": 75,
+       "r": 6
+      },
+      {
+       "w": 65,
+       "r": 8
+      },
+      {
+       "w": 65,
+       "r": 8
+      }
+     ],
+     "note": "75 failed at 6 with poor ROM; 65 = working weight to failure"
+    },
+    {
+     "name": "Single-Leg Calf Raise",
+     "sets": [
+      {
+       "w": 0,
+       "r": 12
+      },
+      {
+       "w": 0,
+       "r": 12
+      },
+      {
+       "w": 0,
+       "r": 12
+      }
+     ],
+     "note": "bodyweight, each leg, holding frame for balance"
+    },
+    {
+     "name": "Abdominal Crunch",
+     "sets": [
+      {
+       "w": 25,
+       "r": 10
+      },
+      {
+       "w": 25,
+       "r": 10
+      },
+      {
+       "w": 25,
+       "r": 10
+      }
+     ]
+    }
+   ],
+   "legacyDay": 3,
+   "source": "hotel",
+   "notes": "Machine-led to protect right mid-back strain. Smith RDL and Smith squat dropped - Kinesis squat substituted (load through hands, no bar on back). Groin and back both fine throughout."
+  },
+  {
+   "id": 1786464000000,
+   "day": 0,
+   "dayName": "Shoulders / Triceps / Abs",
+   "date": "2026-08-07T16:00:00.000Z",
+   "location": "Fairmont Beijing (Willow Stream) - Technogym",
+   "exercises": [
+    {
+     "name": "Shoulder Press (Technogym)",
+     "sets": [
+      {
+       "w": 40,
+       "r": 12
+      },
+      {
+       "w": 40,
+       "r": 12
+      },
+      {
+       "w": 40,
+       "r": 12
+      }
+     ],
+     "note": "up from 8 reps on 5 Aug at same weight"
+    },
+    {
+     "name": "DB Lateral Raise",
+     "sets": [
+      {
+       "w": 6,
+       "r": 12
+      },
+      {
+       "w": 6,
+       "r": 12
+      },
+      {
+       "w": 6,
+       "r": 12
+      }
+     ],
+     "note": "to failure; held at 6kg due to shoulder"
+    },
+    {
+     "name": "Rope Pushdown",
+     "sets": [
+      {
+       "w": 15,
+       "r": 8
+      },
+      {
+       "w": 15,
+       "r": 8
+      },
+      {
+       "w": 15,
+       "r": 8
+      }
+     ],
+     "note": "to failure"
+    },
+    {
+     "name": "Overhead Rope Extension",
+     "sets": [
+      {
+       "w": 12.5,
+       "r": 8
+      },
+      {
+       "w": 12.5,
+       "r": 8
+      },
+      {
+       "w": 12.5,
+       "r": 8
+      }
+     ],
+     "note": "to failure; different pulley ratio to other stations"
+    },
+    {
+     "name": "Kinesis Arm Extension",
+     "sets": [
+      {
+       "w": 6,
+       "r": 12
+      },
+      {
+       "w": 6,
+       "r": 12
+      },
+      {
+       "w": 6,
+       "r": 12
+      }
+     ],
+     "note": "6kg each side"
+    },
+    {
+     "name": "Abdominal Crunch",
+     "sets": [
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      }
+     ]
+    }
+   ],
+   "legacyDay": 0,
+   "source": "hotel",
+   "notes": "Back day deferred again - right mid-back still mildly symptomatic. No pulling movements. Right shoulder mildly sore during pressing. NOTE: Xi'an (Precor) stack readings likely in POUNDS not kg - cross-gym comparisons unreliable."
+  },
   {
    "id": 1786640400000,
    "day": 1,
