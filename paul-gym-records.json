@@ -1,0 +1,5415 @@
+{
+ "export": {
+  "owner": "Paul Branfield",
+  "gym": "Sanctum",
+  "exportedOn": "2026-12-16",
+  "totalSessions": 46,
+  "totalSetsLogged": 737,
+  "dateRange": {
+   "first": "2026-08-13",
+   "last": "2026-12-16"
+  },
+  "lifter": {
+   "age": 57,
+   "height": "5ft 11in",
+   "bodyweightKg": 97,
+   "bodyweightAsOf": "2026-09-13"
+  },
+  "goals": [
+   "increase strength",
+   "grow muscle",
+   "reduce body fat"
+  ],
+  "nutritionTargets": {
+   "caloriesPerDay": "2200-2300",
+   "proteinGramsPerDay": "160-180"
+  },
+  "coverage": "Set-by-set record of the Upper/Lower and Full Body programmes from 13 Aug 2026 onward. Sessions to 16 Sep were logged conversationally; from 19 Sep they come from the FORGE app export (source: 'forge') and additionally carry RIR, a FORGE session id and a finished/unfinished status. An earlier body-part-split history of roughly 49 sessions (May-Jul 2026) exists in the sanctum-tracker repo and is NOT in this file.",
+  "supplements": [
+   "creatine monohydrate 5g/day",
+   "whey (C4)",
+   "Huel Black"
+  ]
+ },
+ "readme": {
+  "purpose": "Self-describing training export so another assistant can read it without further context.",
+  "sessionFields": {
+   "id": "epoch milliseconds, unique per session",
+   "date": "ISO 8601 UTC timestamp",
+   "dayName": "training day label, e.g. 'Upper A (Horizontal)'",
+   "day": "1 = Upper A, 2 = Lower A, 3 = Upper B, 4 = Lower B, 5 = Full Body A, 6 = Full Body B, 0 = one-off / travel / ad hoc",
+   "block": "training block label where applicable",
+   "source": "'sanctum' = logged conversationally, 'forge' = imported from the FORGE app, 'hotel' = travel session",
+   "exercises": "array of {name, sets: [{w, r}], notes?}",
+   "cardio": "optional {type, minutes, kcal?, notes?}",
+   "notes": "session-level notes",
+   "forgeSessionId": "FORGE's own session id, present on imported sessions; use it to deduplicate",
+   "status": "'finished' or 'unfinished' as marked in FORGE. A finished session may still hold fewer sets than the programme calls for.",
+   "finished": "FORGE finish timestamp. Start and finish can span days - do not read it as session duration."
+  },
+  "setFields": {
+   "w": "load in kg as set on the machine or bar",
+   "r": "reps completed",
+   "rir": "reps in reserve as saved in FORGE; 0 means no further reps were reported. Present only on FORGE-sourced sessions."
+  },
+  "importantCaveats": [
+   "Progression scheme is double progression: work 8->12 reps at a weight, then +~5% and drop back to 8, with sets stopped 1-2 reps short of failure. Reps therefore carry as much signal as load.",
+   "Weights are NOT comparable across different machines. Leg press, leg curl, dip, row and lateral raise all have multiple machine variants in this data; where known the machine is named in the exercise name.",
+   "Plate-loaded machine weights are the load added only, excluding sled or carriage weight, so they understate true resistance.",
+   "The 13 Aug session follows a ~3-week gap (trip to China). Those numbers are post-break deload values, not baselines.",
+   "Several weight reductions in mid-to-late August were deliberate range-of-motion corrections, not regressions - training volume rose while load fell. Examples: Machine Dip 90->60, Cable Face Pull 35->25, Nautilus Curl 41->36.",
+   "Bodyweight has a single data point (97 kg, 13 Sep 2026). There is no weight trend in this data and the fat-loss goal is currently unmeasured.",
+   "Nutrition is only spot-logged, not tracked continuously. Estimated intake is ~1,850 kcal on weekdays and ~3,000+ on weekend days.",
+   "FORGE-sourced sessions are the values saved in the app, not independently verified. Some finished sessions contain fewer sets than the programme prescribes, and the 3 Oct session is unfinished."
+  ],
+  "knownIssues": [
+   "Gym80 seated leg curl produced a recurring mild lower-back sensation over several sessions. Load was cut 40->35->30 kg; last two sessions were clean, and weight is being held at 30 kg until fully clear.",
+   "Left leg measurably weaker than right on single-leg press. Left leg sets the rep count and the right matches it.",
+   "Right shoulder history. Shoulder press switched to a neutral (palms-facing) grip on 30 Aug 2026 and progressed rapidly afterwards: 32 -> 46 kg in five weeks.",
+   "Grip was the limiting factor on Romanian deadlifts until wrist straps were introduced on 2 Sep 2026; RDL then went 50 -> 60 kg x12x3.",
+   "Groin strain during the China trip; Booty Booster was reduced to 80 kg on 14 Aug to test it and has since rebuilt to 100 kg."
+  ]
+ },
+ "programme": {
+  "name": "Full Body 2-day (6 exercises)",
+  "startDate": "2026-11-11",
+  "why": "Fewer, full-body sessions to fit a busy schedule and a motivation slump; 2 sessions a week cover everything.",
+  "frequency": "2 sessions per week (aim Wed + Sat); alternate A and B.",
+  "sessionLength": "35-40 min",
+  "rules": [
+   "6 exercises (4 upper, 2 lower), 3 working sets each",
+   "8-12 reps, 3s eccentric, full ROM, stop 1-2 reps short of failure",
+   "FORM RULE: a rep only counts with full ROM, 3s eccentric, no body English and a safe start position; add weight only after 12x3 counted reps",
+   "Low-motivation day: do the first 3 exercises and go home",
+   "Sore lower back/hamstrings: swap to an all-seated upper body day"
+  ],
+  "caps": {
+   "Machine Dip": "95 (progress via tempo/pause/reps)",
+   "Overhead Extension (Jordan)": "22.5",
+   "RDL": "50 working weight; 60 felt unsafe - progress by tempo only"
+  },
+  "days": [
+   {
+    "name": "Full Body A",
+    "exercises": [
+     {
+      "name": "45\u00b0 Leg Press",
+      "next": "160"
+     },
+     {
+      "name": "Incline Chest Press",
+      "next": "15 total, build to 12"
+     },
+     {
+      "name": "Lat Pulldown",
+      "next": "61, build to 12"
+     },
+     {
+      "name": "Gym80 Lying Leg Curl",
+      "next": "35"
+     },
+     {
+      "name": "Gym80 3043 Dual Shoulder Press (stack)",
+      "next": "30, build to 12"
+     },
+     {
+      "name": "Superset: V-Bar Pushdown + Bicep Curl (Nautilus or cable)",
+      "next": "25 + 41"
+     }
+    ]
+   },
+   {
+    "name": "Full Body B",
+    "exercises": [
+     {
+      "name": "RDL with straps",
+      "next": "50"
+     },
+     {
+      "name": "Gym80 55\u00b0 Row",
+      "next": "37.5 (30 on a tired day)"
+     },
+     {
+      "name": "Hoist Pec Fly",
+      "next": "43, build to 12 (Hoist is the chosen fly machine)"
+     },
+     {
+      "name": "Booty Booster",
+      "next": "95"
+     },
+     {
+      "name": "Standing Lateral Raise",
+      "next": "30"
+     },
+     {
+      "name": "Cable Face Pull",
+      "next": "25, staggered stance, fixed slight lean"
+     }
+    ]
+   }
+  ]
+ },
+ "sessions": [
+  {
+   "id": 1786640400000,
+   "day": 1,
+   "dayName": "Upper A (Horizontal)",
+   "programme": "Upper/Lower 4-5 Day",
+   "date": "2026-08-13T17:00:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "exercises": [
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      }
+     ],
+     "notes": "Dropped from 35 after 2.5wk break"
+    },
+    {
+     "name": "Gym80 55 Degree Row",
+     "sets": [
+      {
+       "w": 40,
+       "r": 9
+      },
+      {
+       "w": 40,
+       "r": 10
+      },
+      {
+       "w": 40,
+       "r": 8
+      }
+     ],
+     "notes": "Close to failure all sets"
+    },
+    {
+     "name": "Lat Pulldown",
+     "sets": [
+      {
+       "w": 79,
+       "r": 8
+      },
+      {
+       "w": 70,
+       "r": 12
+      },
+      {
+       "w": 70,
+       "r": 12
+      }
+     ],
+     "notes": "79 compromised ROM; hold 70, full ROM"
+    },
+    {
+     "name": "Gym80 Lateral Raise",
+     "sets": [
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      }
+     ],
+     "notes": "All 12s - increase next session"
+    },
+    {
+     "name": "V-Bar Pushdown",
+     "sets": [
+      {
+       "w": 27.5,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gymleco Biceps Curl",
+     "sets": [
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Hoist Pec Fly",
+     "sets": [
+      {
+       "w": 70,
+       "r": 8
+      },
+      {
+       "w": 70,
+       "r": 8
+      },
+      {
+       "w": 70,
+       "r": 8
+      }
+     ],
+     "notes": "Close to failure; hold 70 and rep-build"
+    }
+   ]
+  },
+  {
+   "id": 1786737600000,
+   "day": 2,
+   "dayName": "Lower A (Quad)",
+   "programme": "Upper/Lower 4-5 Day",
+   "date": "2026-08-14T20:00:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "exercises": [
+    {
+     "name": "45 Degree Leg Press (plate)",
+     "sets": [
+      {
+       "w": 80,
+       "r": 12
+      },
+      {
+       "w": 100,
+       "r": 12
+      },
+      {
+       "w": 100,
+       "r": 12
+      }
+     ],
+     "notes": "NEW plate-loaded 45deg machine - not comparable to old leg press. Last set to failure"
+    },
+    {
+     "name": "Single-Leg Press 45 (plate)",
+     "sets": [
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      }
+     ],
+     "notes": "Per leg. Left weaker - left leads, right matches"
+    },
+    {
+     "name": "Hoist Leg Curl",
+     "sets": [
+      {
+       "w": 95,
+       "r": 12
+      },
+      {
+       "w": 95,
+       "r": 12
+      },
+      {
+       "w": 95,
+       "r": 12
+      }
+     ],
+     "notes": "Full ROM, failed at 12"
+    },
+    {
+     "name": "Gym80 Booty Booster",
+     "sets": [
+      {
+       "w": 80,
+       "r": 12
+      },
+      {
+       "w": 80,
+       "r": 12
+      },
+      {
+       "w": 80,
+       "r": 12
+      }
+     ],
+     "notes": "Reduced from 105 to test groin post-China - held up fine"
+    },
+    {
+     "name": "Calf Raise (bodyweight)",
+     "sets": [
+      {
+       "w": 0,
+       "r": 12
+      },
+      {
+       "w": 0,
+       "r": 12
+      },
+      {
+       "w": 0,
+       "r": 15
+      }
+     ],
+     "notes": "First exposure"
+    }
+   ],
+   "cardio": {
+    "type": "Treadmill incline walk",
+    "minutes": 15,
+    "kcal": 125
+   }
+  },
+  {
+   "id": 1786888800000,
+   "day": 3,
+   "dayName": "Upper B (Vertical/Shoulder)",
+   "programme": "Upper/Lower 4-5 Day",
+   "date": "2026-08-16T14:00:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "exercises": [
+    {
+     "name": "Nautilus Shoulder Press",
+     "sets": [
+      {
+       "w": 32,
+       "r": 12
+      },
+      {
+       "w": 32,
+       "r": 12
+      },
+      {
+       "w": 32,
+       "r": 12
+      }
+     ],
+     "notes": "All 12s, no shoulder complaints"
+    },
+    {
+     "name": "Machine Dip (ROC-IT plate-loaded)",
+     "sets": [
+      {
+       "w": 90,
+       "r": 8
+      },
+      {
+       "w": 60,
+       "r": 12
+      },
+      {
+       "w": 60,
+       "r": 12
+      }
+     ],
+     "notes": "90 = poor ROM + shoulder strain, abandoned. Narrow grip. 60 = working weight"
+    },
+    {
+     "name": "Gym80 Low Row",
+     "sets": [
+      {
+       "w": 40,
+       "r": 12
+      },
+      {
+       "w": 40,
+       "r": 10
+      },
+      {
+       "w": 40,
+       "r": 12
+      }
+     ],
+     "notes": "Close to fail"
+    },
+    {
+     "name": "Cable Face Pull",
+     "sets": [
+      {
+       "w": 35,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      }
+     ],
+     "notes": "35 too heavy for full ROM. 25 = working weight, pull to eyes"
+    },
+    {
+     "name": "Nautilus Biceps Curl",
+     "sets": [
+      {
+       "w": 41,
+       "r": 6
+      },
+      {
+       "w": 36,
+       "r": 8
+      },
+      {
+       "w": 36,
+       "r": 8
+      }
+     ],
+     "notes": "41 failed at 6. 36 working weight"
+    },
+    {
+     "name": "Overhead Cable Extension",
+     "sets": [
+      {
+       "w": 15,
+       "r": 8
+      },
+      {
+       "w": 15,
+       "r": 8
+      },
+      {
+       "w": 15,
+       "r": 8
+      }
+     ],
+     "notes": "22.5 too heavy with rope - 15 gives much better ROM"
+    },
+    {
+     "name": "Reverse Pec Deck",
+     "sets": [
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 1787076000000,
+   "day": 4,
+   "dayName": "Lower B (Hinge/Posterior)",
+   "programme": "Upper/Lower 4-5 Day",
+   "date": "2026-08-18T18:00:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "exercises": [
+    {
+     "name": "Romanian Deadlift",
+     "sets": [
+      {
+       "w": 50,
+       "r": 12
+      },
+      {
+       "w": 50,
+       "r": 12
+      },
+      {
+       "w": 50,
+       "r": 10
+      }
+     ],
+     "notes": "Up from 45 reset. Full ROM. Bar control at bottom now the limiter - consider straps"
+    },
+    {
+     "name": "Back Extension",
+     "sets": [
+      {
+       "w": 0,
+       "r": 12
+      },
+      {
+       "w": 0,
+       "r": 12
+      },
+      {
+       "w": 0,
+       "r": 12
+      }
+     ],
+     "notes": "Clean 3x12 bodyweight"
+    },
+    {
+     "name": "Leg Curl (different machine, not Hoist)",
+     "sets": [
+      {
+       "w": 77,
+       "r": 10
+      },
+      {
+       "w": 77,
+       "r": 8
+      },
+      {
+       "w": 77,
+       "r": 8
+      }
+     ],
+     "notes": "2nd leg curl exposure this week; not comparable to Hoist baseline"
+    },
+    {
+     "name": "Swing Squat (new machine, sub for leg press)",
+     "sets": [
+      {
+       "w": 60,
+       "r": 8
+      },
+      {
+       "w": 60,
+       "r": 8
+      },
+      {
+       "w": 60,
+       "r": 8
+      }
+     ],
+     "notes": "New quad-dominant sub. Good ROM"
+    },
+    {
+     "name": "Abs",
+     "sets": [
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      }
+     ]
+    }
+   ],
+   "cardio": {
+    "type": "Treadmill incline walk",
+    "minutes": 15,
+    "kcal": 74
+   }
+  },
+  {
+   "id": 1787248800000,
+   "day": 1,
+   "dayName": "Upper A (Horizontal)",
+   "programme": "Upper/Lower 4-5 Day",
+   "date": "2026-08-20T18:00:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "exercises": [
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 35,
+       "r": 12
+      },
+      {
+       "w": 35,
+       "r": 12
+      },
+      {
+       "w": 35,
+       "r": 12
+      },
+      {
+       "w": 35,
+       "r": 12
+      }
+     ],
+     "notes": "Full recovery to pre-China 35kg, all 12s"
+    },
+    {
+     "name": "Gym80 55 Degree Row",
+     "sets": [
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      }
+     ],
+     "notes": "Near failure all sets"
+    },
+    {
+     "name": "Lat Pulldown",
+     "sets": [
+      {
+       "w": 70,
+       "r": 8
+      },
+      {
+       "w": 70,
+       "r": 10
+      },
+      {
+       "w": 70,
+       "r": 12
+      }
+     ],
+     "notes": "Full ROM"
+    },
+    {
+     "name": "Gym80 Lateral Raise",
+     "sets": [
+      {
+       "w": 35,
+       "r": 10
+      },
+      {
+       "w": 35,
+       "r": 10
+      },
+      {
+       "w": 35,
+       "r": 12
+      }
+     ],
+     "notes": "Up from 30"
+    },
+    {
+     "name": "V-Bar Pushdown",
+     "sets": [
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      }
+     ],
+     "notes": "All clean 12s"
+    },
+    {
+     "name": "Gymleco Biceps Curl",
+     "sets": [
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 22.5,
+       "r": 8
+      },
+      {
+       "w": 22.5,
+       "r": 8
+      }
+     ],
+     "notes": "Failed at 8 each set"
+    }
+   ],
+   "notes": "Pec Fly skipped - left gym before final exercise."
+  },
+  {
+   "id": 1787342400000,
+   "day": 2,
+   "dayName": "Lower A (Quad)",
+   "programme": "Upper/Lower 4-5 Day",
+   "date": "2026-08-21T20:00:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "exercises": [
+    {
+     "name": "45 Degree Leg Press (plate)",
+     "sets": [
+      {
+       "w": 110,
+       "r": 8
+      },
+      {
+       "w": 110,
+       "r": 12
+      },
+      {
+       "w": 110,
+       "r": 12
+      }
+     ],
+     "notes": "First set warm-in"
+    },
+    {
+     "name": "Single-Leg Press 45 (plate)",
+     "sets": [
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      }
+     ],
+     "notes": "Per leg, up from 20kg. Right confirmed dominant, left leads pace"
+    },
+    {
+     "name": "Gym80 Leg Curl (different machine, not Hoist)",
+     "sets": [
+      {
+       "w": 50,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      }
+     ],
+     "notes": "50 = poor ROM, dropped to 40 = good ROM, to failure"
+    },
+    {
+     "name": "Gym80 Booty Booster",
+     "sets": [
+      {
+       "w": 85,
+       "r": 12
+      },
+      {
+       "w": 85,
+       "r": 12
+      },
+      {
+       "w": 85,
+       "r": 12
+      }
+     ],
+     "notes": "All clean 12s"
+    },
+    {
+     "name": "Standing Calf Raise (RPL-5405 plate-loaded)",
+     "sets": [
+      {
+       "w": 20,
+       "r": 15
+      },
+      {
+       "w": 40,
+       "r": 15
+      },
+      {
+       "w": 40,
+       "r": 15
+      }
+     ],
+     "notes": "New plate-loaded machine, upgrade from bodyweight"
+    }
+   ],
+   "cardio": {
+    "type": "Treadmill incline walk",
+    "minutes": 15,
+    "kcal": 90
+   }
+  },
+  {
+   "id": 1787508000000,
+   "day": 3,
+   "dayName": "Upper B (Vertical/Shoulder)",
+   "programme": "Upper/Lower 4-5 Day",
+   "date": "2026-08-23T18:00:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "exercises": [
+    {
+     "name": "Nautilus Shoulder Press",
+     "sets": [
+      {
+       "w": 32,
+       "r": 12
+      },
+      {
+       "w": 32,
+       "r": 12
+      },
+      {
+       "w": 32,
+       "r": 12
+      }
+     ],
+     "notes": "Held at 32, 36 felt stuck on first rep"
+    },
+    {
+     "name": "Machine Dip (ROC-IT plate-loaded)",
+     "sets": [
+      {
+       "w": 70,
+       "r": 12
+      },
+      {
+       "w": 80,
+       "r": 8
+      },
+      {
+       "w": 80,
+       "r": 12
+      }
+     ],
+     "notes": "Big jump from 60. Good ROM"
+    },
+    {
+     "name": "Gym80 Low Row",
+     "sets": [
+      {
+       "w": 40,
+       "r": 12
+      },
+      {
+       "w": 40,
+       "r": 12
+      },
+      {
+       "w": 40,
+       "r": 12
+      }
+     ],
+     "notes": "All clean 12s"
+    },
+    {
+     "name": "Cable Face Pull",
+     "sets": [
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      }
+     ],
+     "notes": "Full ROM, elbows high"
+    },
+    {
+     "name": "Reverse Pec Deck",
+     "sets": [
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Biceps Curl",
+     "sets": [
+      {
+       "w": 36,
+       "r": 12
+      },
+      {
+       "w": 36,
+       "r": 12
+      },
+      {
+       "w": 36,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Overhead Cable Extension",
+     "sets": [
+      {
+       "w": 15,
+       "r": 12
+      },
+      {
+       "w": 15,
+       "r": 12
+      },
+      {
+       "w": 15,
+       "r": 12
+      }
+     ]
+    }
+   ],
+   "notes": "Strong session - every exercise hit 3x12."
+  },
+  {
+   "id": 1787679000000,
+   "day": 4,
+   "dayName": "Lower B (Hinge/Posterior)",
+   "programme": "Upper/Lower 4-5 Day",
+   "date": "2026-08-25T17:30:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "exercises": [
+    {
+     "name": "Romanian Deadlift",
+     "sets": [
+      {
+       "w": 50,
+       "r": 12
+      },
+      {
+       "w": 50,
+       "r": 8
+      },
+      {
+       "w": 50,
+       "r": 8
+      }
+     ],
+     "notes": "Grip failed sets 2-3, not muscular failure. Straps ordered"
+    },
+    {
+     "name": "Back Extension",
+     "sets": [
+      {
+       "w": 0,
+       "r": 12
+      },
+      {
+       "w": 0,
+       "r": 8
+      },
+      {
+       "w": 0,
+       "r": 8
+      }
+     ],
+     "notes": "Sets 2-3 used handle assistance - reps may be overstated"
+    },
+    {
+     "name": "Gym80 Leg Curl (not Hoist)",
+     "sets": [
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      }
+     ],
+     "notes": "To failure, matches last week"
+    },
+    {
+     "name": "45 Degree Leg Press (plate)",
+     "sets": [
+      {
+       "w": 90,
+       "r": 10
+      },
+      {
+       "w": 90,
+       "r": 10
+      },
+      {
+       "w": 90,
+       "r": 10
+      }
+     ],
+     "notes": "Light day, near failure"
+    },
+    {
+     "name": "Abs",
+     "sets": [
+      {
+       "w": 35,
+       "r": 8
+      },
+      {
+       "w": 35,
+       "r": 8
+      },
+      {
+       "w": 35,
+       "r": 8
+      }
+     ],
+     "notes": "Up from 25kg"
+    }
+   ],
+   "cardio": {
+    "type": "StairMaster",
+    "minutes": 15.15,
+    "kcal": 121,
+    "notes": "45 floors, sub for incline walk"
+   }
+  },
+  {
+   "id": 1787767200000,
+   "day": 1,
+   "dayName": "Upper A (Horizontal)",
+   "programme": "Upper/Lower 4-5 Day",
+   "date": "2026-08-26T18:00:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "exercises": [
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 35,
+       "r": 12
+      },
+      {
+       "w": 35,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      }
+     ],
+     "notes": "40 failed to start. Dropped to 30 for full ROM on sets 3-4"
+    },
+    {
+     "name": "Nautilus Leverage Row (plate-loaded per arm)",
+     "sets": [
+      {
+       "w": 40,
+       "r": 12
+      },
+      {
+       "w": 40,
+       "r": 12
+      },
+      {
+       "w": 40,
+       "r": 12
+      }
+     ],
+     "notes": "Sub for Gym80 55deg Row (machine busy)"
+    },
+    {
+     "name": "Lat Pulldown",
+     "sets": [
+      {
+       "w": 70,
+       "r": 12
+      },
+      {
+       "w": 70,
+       "r": 12
+      },
+      {
+       "w": 70,
+       "r": 12
+      }
+     ],
+     "notes": "Full ROM held 3x12 twice in a row"
+    },
+    {
+     "name": "Gym80 Lateral Raise",
+     "sets": [
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      }
+     ],
+     "notes": "Jumped from 35 to 40"
+    },
+    {
+     "name": "V-Bar Pushdown",
+     "sets": [
+      {
+       "w": 27.5,
+       "r": 8
+      },
+      {
+       "w": 27.5,
+       "r": 8
+      },
+      {
+       "w": 27.5,
+       "r": 8
+      }
+     ],
+     "notes": "Poor ROM at 27.5 - drop back to 25"
+    },
+    {
+     "name": "Gymleco Biceps Curl",
+     "sets": [
+      {
+       "w": 22.5,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 8
+      }
+     ],
+     "notes": "22.5 poor ROM despite 12 reps. 20 = honest working weight"
+    },
+    {
+     "name": "Hoist Pec Fly",
+     "sets": [
+      {
+       "w": 70,
+       "r": 8
+      },
+      {
+       "w": 70,
+       "r": 8
+      },
+      {
+       "w": 70,
+       "r": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 1787936400000,
+   "day": 2,
+   "dayName": "Lower A (Quad)",
+   "programme": "Upper/Lower 4-5 Day",
+   "date": "2026-08-28T17:00:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "exercises": [
+    {
+     "name": "45 Degree Leg Press (plate)",
+     "sets": [
+      {
+       "w": 130,
+       "r": 8
+      },
+      {
+       "w": 130,
+       "r": 12
+      },
+      {
+       "w": 130,
+       "r": 12
+      }
+     ],
+     "notes": "Big jump from 110"
+    },
+    {
+     "name": "Single-Leg Press 45 (plate)",
+     "sets": [
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      }
+     ],
+     "notes": "Holding steady, left still leads"
+    },
+    {
+     "name": "Gym80 Leg Curl (not Hoist)",
+     "sets": [
+      {
+       "w": 35,
+       "r": 8
+      },
+      {
+       "w": 35,
+       "r": 8
+      },
+      {
+       "w": 35,
+       "r": 8
+      }
+     ],
+     "notes": "Dropped from 40. Felt in lower back - check hip/pelvis position"
+    },
+    {
+     "name": "Gym80 Booty Booster",
+     "sets": [
+      {
+       "w": 85,
+       "r": 12
+      },
+      {
+       "w": 85,
+       "r": 12
+      },
+      {
+       "w": 85,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Standing Calf Raise (RPL-5405 plate-loaded)",
+     "sets": [
+      {
+       "w": 40,
+       "r": 15
+      },
+      {
+       "w": 40,
+       "r": 15
+      },
+      {
+       "w": 40,
+       "r": 15
+      }
+     ]
+    }
+   ],
+   "cardio": {
+    "type": "Incline walk + StairMaster",
+    "minutes": 15,
+    "notes": "10 min incline walk + 5 min StairMaster"
+   }
+  },
+  {
+   "id": 1788084000000,
+   "day": 3,
+   "dayName": "Upper B (Vertical/Shoulder)",
+   "programme": "Upper/Lower 4-5 Day",
+   "date": "2026-08-30T10:00:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "exercises": [
+    {
+     "name": "Nautilus Shoulder Press",
+     "sets": [
+      {
+       "w": 36,
+       "r": 8
+      },
+      {
+       "w": 36,
+       "r": 8
+      },
+      {
+       "w": 36,
+       "r": 12
+      }
+     ],
+     "notes": "Switched to neutral (facing-in) grip - kinder on shoulder"
+    },
+    {
+     "name": "Machine Dip (ROC-IT plate-loaded)",
+     "sets": [
+      {
+       "w": 80,
+       "r": 12
+      },
+      {
+       "w": 80,
+       "r": 12
+      },
+      {
+       "w": 80,
+       "r": 12
+      }
+     ],
+     "notes": "Clean 3x12"
+    },
+    {
+     "name": "Gym80 Low Row",
+     "sets": [
+      {
+       "w": 42.5,
+       "r": 10
+      },
+      {
+       "w": 42.5,
+       "r": 9.5
+      },
+      {
+       "w": 42.5,
+       "r": 9.5
+      }
+     ],
+     "notes": "To failure all sets (9.5 = 9 full + partial)"
+    },
+    {
+     "name": "Cable Face Pull",
+     "sets": [
+      {
+       "w": 27.5,
+       "r": 12
+      },
+      {
+       "w": 27.5,
+       "r": 10
+      },
+      {
+       "w": 27.5,
+       "r": 10
+      }
+     ],
+     "notes": "Full ROM maintained at higher weight"
+    },
+    {
+     "name": "Reverse Pec Deck",
+     "sets": [
+      {
+       "w": 35,
+       "r": 12
+      },
+      {
+       "w": 35,
+       "r": 12
+      },
+      {
+       "w": 35,
+       "r": 12
+      }
+     ],
+     "notes": "Clean jump from 30"
+    },
+    {
+     "name": "Nautilus Biceps Curl",
+     "sets": [
+      {
+       "w": 36,
+       "r": 8
+      },
+      {
+       "w": 36,
+       "r": 8
+      },
+      {
+       "w": 36,
+       "r": 8
+      }
+     ],
+     "notes": "Full ROM tough throughout"
+    },
+    {
+     "name": "Overhead Cable Extension",
+     "sets": [
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      }
+     ],
+     "notes": "New Jordan handle attachment, easier than rope"
+    }
+   ]
+  },
+  {
+   "id": 1788372000000,
+   "day": 4,
+   "dayName": "Lower B (Hinge/Posterior)",
+   "programme": "Upper/Lower 4-5 Day",
+   "date": "2026-09-02T18:00:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "exercises": [
+    {
+     "name": "Romanian Deadlift",
+     "sets": [
+      {
+       "w": 50,
+       "r": 12
+      },
+      {
+       "w": 50,
+       "r": 12
+      },
+      {
+       "w": 50,
+       "r": 12
+      }
+     ],
+     "notes": "First use of wrist straps - grip no longer limiter, clean 3x12"
+    },
+    {
+     "name": "Back Extension",
+     "sets": [
+      {
+       "w": 0,
+       "r": 8
+      },
+      {
+       "w": 0,
+       "r": 8
+      },
+      {
+       "w": 0,
+       "r": 8
+      }
+     ],
+     "notes": "Honest bodyweight count, no handle assistance. Machine's empty arm adds some unweighed resistance"
+    },
+    {
+     "name": "45 Degree Leg Press (plate)",
+     "sets": [
+      {
+       "w": 110,
+       "r": 12
+      },
+      {
+       "w": 110,
+       "r": 12
+      },
+      {
+       "w": 110,
+       "r": 12
+      }
+     ],
+     "notes": "Heavier than usual light-day target but no failure"
+    },
+    {
+     "name": "Gym80 Leg Curl (not Hoist)",
+     "sets": [
+      {
+       "w": 35,
+       "r": 8
+      },
+      {
+       "w": 35,
+       "r": 8
+      },
+      {
+       "w": 35,
+       "r": 8
+      }
+     ],
+     "notes": "To genuine failure. Mild lower back twinge again"
+    },
+    {
+     "name": "Abs",
+     "sets": [
+      {
+       "w": 45,
+       "r": 8
+      },
+      {
+       "w": 45,
+       "r": 12
+      },
+      {
+       "w": 45,
+       "r": 12
+      }
+     ],
+     "notes": "Up from 35kg"
+    }
+   ],
+   "cardio": {
+    "type": "StairMaster",
+    "minutes": 15
+   }
+  },
+  {
+   "id": 1788458400000,
+   "day": 1,
+   "dayName": "Upper A (Horizontal)",
+   "programme": "Upper/Lower 4-5 Day",
+   "date": "2026-09-03T18:00:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "exercises": [
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 35,
+       "r": 8
+      },
+      {
+       "w": 35,
+       "r": 12
+      },
+      {
+       "w": 35,
+       "r": 12
+      },
+      {
+       "w": 37.5,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Hoist Pec Fly",
+     "sets": [
+      {
+       "w": 70,
+       "r": 8
+      },
+      {
+       "w": 70,
+       "r": 8
+      },
+      {
+       "w": 61,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gymleco Pure Kraft Low Row (sub for Nautilus Row)",
+     "sets": [
+      {
+       "w": 50,
+       "r": 8
+      },
+      {
+       "w": 50,
+       "r": 8
+      },
+      {
+       "w": 50,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Lat Pulldown",
+     "sets": [
+      {
+       "w": 79,
+       "r": 8
+      },
+      {
+       "w": 79,
+       "r": 8
+      },
+      {
+       "w": 79,
+       "r": 8
+      }
+     ],
+     "notes": "Back to 79 after building up via 70kg reps"
+    },
+    {
+     "name": "Gym80 Lateral Raise",
+     "sets": [
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gymleco Biceps Curl",
+     "sets": [
+      {
+       "w": 22.5,
+       "r": 8
+      },
+      {
+       "w": 22.5,
+       "r": 8
+      },
+      {
+       "w": 22.5,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "V-Bar Pushdown",
+     "sets": [
+      {
+       "w": 27.5,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 1788463800000,
+   "day": 2,
+   "dayName": "Lower A (Quad)",
+   "programme": "Upper/Lower 4-5 Day",
+   "date": "2026-09-03T19:30:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "exercises": [
+    {
+     "name": "45 Degree Leg Press (plate)",
+     "sets": [
+      {
+       "w": 130,
+       "r": 8
+      },
+      {
+       "w": 130,
+       "r": 8
+      },
+      {
+       "w": 130,
+       "r": 12
+      }
+     ],
+     "notes": "Held steady rather than increasing"
+    },
+    {
+     "name": "Single-Leg Press 45 (plate)",
+     "sets": [
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      }
+     ],
+     "notes": "To failure, ROM slightly off"
+    },
+    {
+     "name": "Gym80 Leg Curl (not Hoist)",
+     "sets": [
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 10
+      }
+     ],
+     "notes": "Dropped from 35 to 30 - better ROM. Lower back twinge persists (3rd session running)"
+    },
+    {
+     "name": "Gym80 Booty Booster",
+     "sets": [
+      {
+       "w": 95,
+       "r": 8
+      },
+      {
+       "w": 95,
+       "r": 8
+      },
+      {
+       "w": 95,
+       "r": 8
+      }
+     ],
+     "notes": "New weight, near failure"
+    },
+    {
+     "name": "Standing Calf Raise (RPL-5405 plate-loaded)",
+     "sets": [
+      {
+       "w": 50,
+       "r": 15
+      },
+      {
+       "w": 50,
+       "r": 15
+      },
+      {
+       "w": 50,
+       "r": 15
+      }
+     ],
+     "notes": "Clean jump held"
+    }
+   ],
+   "cardio": {
+    "type": "Treadmill incline walk",
+    "minutes": 15
+   }
+  },
+  {
+   "id": 1788890400000,
+   "day": 3,
+   "dayName": "Upper B (Vertical/Shoulder)",
+   "programme": "Upper/Lower 4-5 Day",
+   "date": "2026-09-08T18:00:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "exercises": [
+    {
+     "name": "Nautilus Shoulder Press",
+     "sets": [
+      {
+       "w": 41,
+       "r": 12
+      },
+      {
+       "w": 41,
+       "r": 12
+      },
+      {
+       "w": 41,
+       "r": 12
+      }
+     ],
+     "notes": "Neutral grip. 32->41 in 3 weeks"
+    },
+    {
+     "name": "Machine Dip (ROC-IT plate-loaded)",
+     "sets": [
+      {
+       "w": 90,
+       "r": 8
+      },
+      {
+       "w": 90,
+       "r": 8
+      },
+      {
+       "w": 90,
+       "r": 8
+      }
+     ],
+     "notes": "Up from 80"
+    },
+    {
+     "name": "Gym80 Low Row",
+     "sets": [
+      {
+       "w": 42.5,
+       "r": 12
+      },
+      {
+       "w": 42.5,
+       "r": 12
+      },
+      {
+       "w": 42.5,
+       "r": 12
+      }
+     ],
+     "notes": "All 12s, really hard"
+    },
+    {
+     "name": "Cable Face Pull",
+     "sets": [
+      {
+       "w": 28.5,
+       "r": 12
+      },
+      {
+       "w": 28.5,
+       "r": 12
+      },
+      {
+       "w": 28.5,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Reverse Pec Deck",
+     "sets": [
+      {
+       "w": 40,
+       "r": 12
+      },
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      }
+     ],
+     "notes": "Sets 2-3 slower with better form"
+    },
+    {
+     "name": "Nautilus Biceps Curl",
+     "sets": [
+      {
+       "w": 36,
+       "r": 12
+      },
+      {
+       "w": 36,
+       "r": 12
+      },
+      {
+       "w": 36,
+       "r": 12
+      }
+     ],
+     "notes": "ROM sorted, reps hit"
+    },
+    {
+     "name": "Overhead Cable Extension",
+     "sets": [
+      {
+       "w": 22.5,
+       "r": 12
+      },
+      {
+       "w": 22.5,
+       "r": 12
+      },
+      {
+       "w": 22.5,
+       "r": 12
+      }
+     ],
+     "notes": "Jordan handle"
+    }
+   ],
+   "notes": "Best session of programme to that point - every lift up on last time."
+  },
+  {
+   "id": 1789059600000,
+   "day": 4,
+   "dayName": "Lower B (Hinge/Posterior)",
+   "programme": "Upper/Lower 4-5 Day",
+   "date": "2026-09-10T17:00:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "exercises": [
+    {
+     "name": "Romanian Deadlift",
+     "sets": [
+      {
+       "w": 60,
+       "r": 12
+      },
+      {
+       "w": 60,
+       "r": 12
+      },
+      {
+       "w": 60,
+       "r": 12
+      }
+     ],
+     "notes": "Big jump from 50, all clean with straps"
+    },
+    {
+     "name": "Gym80 Leg Curl (not Hoist)",
+     "sets": [
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      }
+     ],
+     "notes": "Full reps, no back issue this session - previous twinge appears settled"
+    },
+    {
+     "name": "Back Extension",
+     "sets": [
+      {
+       "w": 0,
+       "r": 8
+      },
+      {
+       "w": 0,
+       "r": 8
+      },
+      {
+       "w": 0,
+       "r": 8
+      }
+     ],
+     "notes": "Holding at honest bodyweight count"
+    },
+    {
+     "name": "45 Degree Leg Press (plate)",
+     "sets": [
+      {
+       "w": 110,
+       "r": 12
+      },
+      {
+       "w": 110,
+       "r": 12
+      },
+      {
+       "w": 110,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Abs",
+     "sets": [
+      {
+       "w": 50,
+       "r": 8
+      },
+      {
+       "w": 50,
+       "r": 8
+      },
+      {
+       "w": 50,
+       "r": 8
+      }
+     ],
+     "notes": "Up from 45kg"
+    }
+   ],
+   "cardio": {
+    "type": "Treadmill incline walk",
+    "minutes": 15
+   }
+  },
+  {
+   "id": 1789216200000,
+   "day": 1,
+   "dayName": "Upper A (Horizontal)",
+   "programme": "Upper/Lower 4-5 Day",
+   "date": "2026-09-12T12:30:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "exercises": [
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 36,
+       "r": 12
+      },
+      {
+       "w": 36,
+       "r": 12
+      },
+      {
+       "w": 36,
+       "r": 12
+      },
+      {
+       "w": 36,
+       "r": 12
+      }
+     ],
+     "notes": "Couldn't start 37.5. Small step up from 35"
+    },
+    {
+     "name": "Gym80 55 Degree Row",
+     "sets": [
+      {
+       "w": 40,
+       "r": 12
+      },
+      {
+       "w": 40,
+       "r": 12
+      },
+      {
+       "w": 40,
+       "r": 12
+      }
+     ],
+     "notes": "Clean 3x12 after 2 sessions on sub machines"
+    },
+    {
+     "name": "Lat Pulldown",
+     "sets": [
+      {
+       "w": 79,
+       "r": 10
+      },
+      {
+       "w": 79,
+       "r": 8
+      },
+      {
+       "w": 79,
+       "r": 8
+      }
+     ],
+     "notes": "Near failure"
+    },
+    {
+     "name": "Gym80 Standing Lateral Raise (3099, new - was seated)",
+     "sets": [
+      {
+       "w": 35,
+       "r": 8
+      },
+      {
+       "w": 35,
+       "r": 8
+      },
+      {
+       "w": 35,
+       "r": 8
+      }
+     ],
+     "notes": "Switched from seated to standing version. New baseline"
+    },
+    {
+     "name": "V-Bar Pushdown",
+     "sets": [
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Cable Hammer Curl (replaces Gymleco Biceps Curl)",
+     "sets": [
+      {
+       "w": 22.5,
+       "r": 8
+      },
+      {
+       "w": 22.5,
+       "r": 8
+      },
+      {
+       "w": 22.5,
+       "r": 8
+      }
+     ],
+     "notes": "First session on new movement - neutral grip/brachialis work"
+    },
+    {
+     "name": "Hoist Pec Fly",
+     "sets": [
+      {
+       "w": 70,
+       "r": 8
+      },
+      {
+       "w": 70,
+       "r": 8
+      },
+      {
+       "w": 70,
+       "r": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 1789236000000,
+   "day": 2,
+   "dayName": "Lower A (Quad)",
+   "programme": "Upper/Lower 4-5 Day",
+   "date": "2026-09-12T18:00:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "exercises": [
+    {
+     "name": "45 Degree Leg Press (plate)",
+     "sets": [
+      {
+       "w": 130,
+       "r": 12
+      },
+      {
+       "w": 130,
+       "r": 12
+      },
+      {
+       "w": 130,
+       "r": 12
+      }
+     ],
+     "notes": "All clean"
+    },
+    {
+     "name": "Single-Leg Press 45 (plate)",
+     "sets": [
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      }
+     ],
+     "notes": "Left still weaker - continue left-leads approach"
+    },
+    {
+     "name": "Gym80 Leg Curl (not Hoist)",
+     "sets": [
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      }
+     ],
+     "notes": "Close to failure. 2nd clean session in a row. HOLD at 30kg per Paul's request"
+    },
+    {
+     "name": "Gym80 Booty Booster",
+     "sets": [
+      {
+       "w": 100,
+       "r": 12
+      },
+      {
+       "w": 100,
+       "r": 12
+      },
+      {
+       "w": 100,
+       "r": 12
+      }
+     ],
+     "notes": "Jumped from 95, hit clean 3x12"
+    },
+    {
+     "name": "Standing Calf Raise (RPL-5405 plate-loaded)",
+     "sets": [
+      {
+       "w": 60,
+       "r": 15
+      },
+      {
+       "w": 60,
+       "r": 15
+      },
+      {
+       "w": 60,
+       "r": 15
+      }
+     ]
+    }
+   ],
+   "notes": "Cardio skipped this session - ran out of time."
+  },
+  {
+   "id": 1789581600000,
+   "day": 3,
+   "dayName": "Upper B (Vertical/Shoulder)",
+   "programme": "Upper/Lower 4-5 Day",
+   "date": "2026-09-16T18:00:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "exercises": [
+    {
+     "name": "Nautilus Shoulder Press",
+     "sets": [
+      {
+       "w": 46,
+       "r": 8
+      },
+      {
+       "w": 46,
+       "r": 12
+      },
+      {
+       "w": 46,
+       "r": 12
+      }
+     ],
+     "notes": "Neutral grip. Big jump from 41. 32->46 in 5 weeks"
+    },
+    {
+     "name": "Machine Dip (ROC-IT plate-loaded)",
+     "sets": [
+      {
+       "w": 80,
+       "r": 12
+      },
+      {
+       "w": 80,
+       "r": 12
+      },
+      {
+       "w": 80,
+       "r": 12
+      }
+     ],
+     "notes": "Unstick block wk1 deload - clean as intended"
+    },
+    {
+     "name": "Nautilus Leverage Row (plate-loaded per arm)",
+     "sets": [
+      {
+       "w": 50,
+       "r": 8
+      },
+      {
+       "w": 50,
+       "r": 8
+      },
+      {
+       "w": 50,
+       "r": 8
+      }
+     ],
+     "notes": "ROM good first 6 reps then degraded - drop to 45 next time"
+    },
+    {
+     "name": "Cable Face Pull",
+     "sets": [
+      {
+       "w": 33.5,
+       "r": 8
+      },
+      {
+       "w": 33.5,
+       "r": 8
+      },
+      {
+       "w": 33.5,
+       "r": 12
+      }
+     ],
+     "notes": "Jump from 28.5"
+    },
+    {
+     "name": "Reverse Pec Deck",
+     "sets": [
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      }
+     ],
+     "notes": "Slower eccentric, close to failure by rep 7 - better quality reps"
+    },
+    {
+     "name": "Overhead Cable Extension",
+     "sets": [
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      }
+     ],
+     "notes": "Jordan handle. Clean jump from 22.5"
+    },
+    {
+     "name": "Nautilus Biceps Curl",
+     "sets": [
+      {
+       "w": 36,
+       "r": 12
+      },
+      {
+       "w": 36,
+       "r": 12
+      },
+      {
+       "w": 36,
+       "r": 12
+      }
+     ],
+     "notes": "41 wouldn't move to start position"
+    }
+   ],
+   "block": "Unstick block week 1"
+  },
+  {
+   "id": 1789827953986,
+   "forgeSessionId": "3189c84f-e374-4b16-a2a1-0081008aa4b9",
+   "day": 4,
+   "dayName": "Lower B (Hinge/Posterior)",
+   "programme": "Upper/Lower 4-5 Day",
+   "date": "2026-09-19T14:25:53.986000Z",
+   "location": "Sanctum",
+   "source": "forge",
+   "status": "finished",
+   "exercises": [
+    {
+     "name": "RDL \u00b7 straps",
+     "sets": [
+      {
+       "w": 60,
+       "r": 12,
+       "rir": 1
+      },
+      {
+       "w": 60,
+       "r": 12,
+       "rir": 2
+      },
+      {
+       "w": 60,
+       "r": 12,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "name": "Back Extension",
+     "sets": [
+      {
+       "w": 0,
+       "r": 12,
+       "rir": 2
+      },
+      {
+       "w": 0,
+       "r": 12,
+       "rir": 2
+      },
+      {
+       "w": 0,
+       "r": 12,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Lying Leg Curl",
+     "sets": [
+      {
+       "w": 30,
+       "r": 12,
+       "rir": 2
+      }
+     ]
+    }
+   ],
+   "finished": "2026-09-19T15:35:34.172000Z",
+   "notes": "Marked finished in FORGE but only 1 of 3 leg curl sets recorded, and no leg press logged - partial session."
+  },
+  {
+   "id": 1789845475001,
+   "forgeSessionId": "fadd1b35-0211-4880-81c1-4ac13c6cbaba",
+   "day": 1,
+   "dayName": "Upper A (Horizontal)",
+   "programme": "Upper/Lower 4-5 Day",
+   "date": "2026-09-19T19:17:55.001000Z",
+   "location": "Sanctum",
+   "source": "forge",
+   "status": "finished",
+   "exercises": [
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 32.5,
+       "r": 12,
+       "rir": 2
+      },
+      {
+       "w": 32.5,
+       "r": 12,
+       "rir": 2
+      },
+      {
+       "w": 32.5,
+       "r": 12,
+       "rir": 2
+      },
+      {
+       "w": 32.5,
+       "r": 12,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "name": "Gym80 55\u00b0 Row",
+     "sets": [
+      {
+       "w": 45,
+       "r": 8,
+       "rir": 1
+      },
+      {
+       "w": 45,
+       "r": 8,
+       "rir": 0
+      },
+      {
+       "w": 45,
+       "r": 8,
+       "rir": 1
+      }
+     ]
+    },
+    {
+     "name": "Lat Pulldown",
+     "sets": [
+      {
+       "w": 70,
+       "r": 10,
+       "rir": 2
+      },
+      {
+       "w": 70,
+       "r": 10,
+       "rir": 2
+      },
+      {
+       "w": 70,
+       "r": 10,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "name": "Standing Lateral Raise",
+     "sets": [
+      {
+       "w": 35,
+       "r": 8,
+       "rir": 1
+      },
+      {
+       "w": 35,
+       "r": 8,
+       "rir": 1
+      },
+      {
+       "w": 35,
+       "r": 8,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "name": "V-Bar Pushdown",
+     "sets": [
+      {
+       "w": 25,
+       "r": 8,
+       "rir": 2
+      },
+      {
+       "w": 25,
+       "r": 8,
+       "rir": 2
+      },
+      {
+       "w": 25,
+       "r": 8,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "name": "Cable Hammer Curl",
+     "sets": [
+      {
+       "w": 25,
+       "r": 8,
+       "rir": 0
+      },
+      {
+       "w": 25,
+       "r": 8,
+       "rir": 1
+      },
+      {
+       "w": 22.5,
+       "r": 8,
+       "rir": 0
+      }
+     ]
+    },
+    {
+     "name": "Hoist Pec Fly",
+     "sets": [
+      {
+       "w": 61,
+       "r": 8,
+       "rir": 1
+      },
+      {
+       "w": 61,
+       "r": 8,
+       "rir": 2
+      },
+      {
+       "w": 61,
+       "r": 8,
+       "rir": 2
+      }
+     ]
+    }
+   ],
+   "finished": "2026-09-21T20:20:16.807000Z",
+   "notes": "Unstick block week 1: Incline 32.5, Pulldown 70, Pec Fly 61 as scheduled. Finish timestamp 2 days after start - app left open, not session duration."
+  },
+  {
+   "id": 1790267836575,
+   "forgeSessionId": "2d2f6109-d6d3-40d8-b5a8-873ed1669dca",
+   "day": 2,
+   "dayName": "Lower A (Quad)",
+   "programme": "Upper/Lower 4-5 Day",
+   "date": "2026-09-24T16:37:16.575000Z",
+   "location": "Sanctum",
+   "source": "forge",
+   "status": "finished",
+   "exercises": [
+    {
+     "name": "45\u00b0 Leg Press",
+     "sets": [
+      {
+       "w": 140,
+       "r": 12,
+       "rir": 2
+      },
+      {
+       "w": 140,
+       "r": 12,
+       "rir": 2
+      },
+      {
+       "w": 140,
+       "r": 12,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "name": "Single-Leg Press",
+     "sets": [
+      {
+       "w": 30,
+       "r": 12,
+       "rir": 2
+      },
+      {
+       "w": 30,
+       "r": 12,
+       "rir": 2
+      },
+      {
+       "w": 30,
+       "r": 12,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Lying Leg Curl",
+     "sets": [
+      {
+       "w": 30,
+       "r": 12,
+       "rir": 2
+      },
+      {
+       "w": 30,
+       "r": 12,
+       "rir": 2
+      },
+      {
+       "w": 30,
+       "r": 12,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "name": "Booty Booster",
+     "sets": [
+      {
+       "w": 105,
+       "r": 12,
+       "rir": 2
+      },
+      {
+       "w": 105,
+       "r": 12,
+       "rir": 2
+      },
+      {
+       "w": 105,
+       "r": 12,
+       "rir": 2
+      }
+     ]
+    }
+   ],
+   "finished": "2026-09-24T17:16:08.895000Z",
+   "notes": "Leg press target of 140 hit. Single-leg press 8->12 reps. No calf raise recorded."
+  },
+  {
+   "id": 1790430912172,
+   "forgeSessionId": "62d2d30a-11de-4314-8f89-6cf5a07843dd",
+   "day": 3,
+   "dayName": "Upper B (Vertical/Shoulder)",
+   "programme": "Upper/Lower 4-5 Day",
+   "date": "2026-09-26T13:55:12.172000Z",
+   "location": "Sanctum",
+   "source": "forge",
+   "status": "finished",
+   "exercises": [
+    {
+     "name": "Shoulder Press \u00b7 neutral grip",
+     "sets": [
+      {
+       "w": 46,
+       "r": 8,
+       "rir": 2
+      },
+      {
+       "w": 46,
+       "r": 8,
+       "rir": 2
+      },
+      {
+       "w": 46,
+       "r": 8,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "name": "Machine Dip",
+     "sets": [
+      {
+       "w": 85,
+       "r": 10,
+       "rir": 2
+      },
+      {
+       "w": 85,
+       "r": 10,
+       "rir": 2
+      },
+      {
+       "w": 85,
+       "r": 10,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "name": "Row \u00b7 Nautilus Leverage",
+     "sets": [
+      {
+       "w": 45,
+       "r": 8,
+       "rir": 2
+      },
+      {
+       "w": 45,
+       "r": 8,
+       "rir": 2
+      },
+      {
+       "w": 45,
+       "r": 8,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "name": "Cable Face Pull",
+     "sets": [
+      {
+       "w": 35,
+       "r": 8,
+       "rir": 2
+      },
+      {
+       "w": 35,
+       "r": 8,
+       "rir": 2
+      },
+      {
+       "w": 35,
+       "r": 8,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "name": "Reverse Pec Deck",
+     "sets": [
+      {
+       "w": 40,
+       "r": 8,
+       "rir": 2
+      },
+      {
+       "w": 40,
+       "r": 8,
+       "rir": 2
+      },
+      {
+       "w": 40,
+       "r": 8,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Curl",
+     "sets": [
+      {
+       "w": 38.5,
+       "r": 8,
+       "rir": 2
+      },
+      {
+       "w": 38.5,
+       "r": 8,
+       "rir": 2
+      },
+      {
+       "w": 38.5,
+       "r": 8,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "name": "Overhead Extension \u00b7 Jordan handle",
+     "sets": [
+      {
+       "w": 27.5,
+       "r": 12,
+       "rir": 2
+      },
+      {
+       "w": 27.5,
+       "r": 12,
+       "rir": 2
+      },
+      {
+       "w": 27.5,
+       "r": 12,
+       "rir": 2
+      }
+     ]
+    }
+   ],
+   "finished": "2026-09-26T15:19:01.638000Z",
+   "notes": "Unstick block week 2: Machine Dip 85x10 as scheduled. Row held at 45 after ROM issue at 50."
+  },
+  {
+   "id": 1790710506357,
+   "forgeSessionId": "bca3c8f6-5939-48eb-b403-bd09fe1dec1a",
+   "day": 4,
+   "dayName": "Lower B (Hinge/Posterior)",
+   "programme": "Upper/Lower 4-5 Day",
+   "date": "2026-09-29T19:35:06.357000Z",
+   "location": "Sanctum",
+   "source": "forge",
+   "status": "finished",
+   "exercises": [
+    {
+     "name": "RDL \u00b7 straps",
+     "sets": [
+      {
+       "w": 60,
+       "r": 12,
+       "rir": 2
+      },
+      {
+       "w": 60,
+       "r": 12,
+       "rir": 2
+      },
+      {
+       "w": 60,
+       "r": 12,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "name": "Back Extension",
+     "sets": [
+      {
+       "w": 0,
+       "r": 12,
+       "rir": 3
+      },
+      {
+       "w": 0,
+       "r": 12,
+       "rir": 2
+      },
+      {
+       "w": 0,
+       "r": 12,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Lying Leg Curl",
+     "sets": [
+      {
+       "w": 32.5,
+       "r": 12,
+       "rir": 1
+      },
+      {
+       "w": 32.5,
+       "r": 12,
+       "rir": 1
+      },
+      {
+       "w": 32.5,
+       "r": 12,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "name": "45\u00b0 Leg Press \u00b7 light day",
+     "sets": [
+      {
+       "w": 120,
+       "r": 12,
+       "rir": 2
+      },
+      {
+       "w": 120,
+       "r": 12,
+       "rir": 2
+      },
+      {
+       "w": 120,
+       "r": 12,
+       "rir": 2
+      }
+     ]
+    }
+   ],
+   "finished": "2026-09-29T20:28:48.385000Z",
+   "notes": "Leg curl moved off the 30kg hold to 32.5 x12x3. Back Extension now a clean 3x12. No abs recorded."
+  },
+  {
+   "id": 1791034670030,
+   "forgeSessionId": "d765ec00-0aaf-4084-afbd-e2891fafc7d5",
+   "day": 1,
+   "dayName": "Upper A (Horizontal)",
+   "programme": "Upper/Lower 4-5 Day",
+   "date": "2026-10-03T13:37:50.030000Z",
+   "location": "Sanctum",
+   "source": "forge",
+   "status": "unfinished",
+   "exercises": [
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 20,
+       "r": 12,
+       "rir": 2
+      },
+      {
+       "w": 20,
+       "r": 12,
+       "rir": 2
+      },
+      {
+       "w": 20,
+       "r": 12,
+       "rir": 2
+      },
+      {
+       "w": 20,
+       "r": 12,
+       "rir": 2
+      }
+     ],
+     "notes": "Weight converted from per-side to total (x2)."
+    },
+    {
+     "name": "Gym80 55\u00b0 Row",
+     "sets": [
+      {
+       "w": 45,
+       "r": 8,
+       "rir": 2
+      },
+      {
+       "w": 45,
+       "r": 8,
+       "rir": 2
+      },
+      {
+       "w": 45,
+       "r": 12,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "name": "Lat Pulldown",
+     "sets": [
+      {
+       "w": 70,
+       "r": 12,
+       "rir": 0
+      },
+      {
+       "w": 61,
+       "r": 12,
+       "rir": 2
+      },
+      {
+       "w": 61,
+       "r": 12,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "name": "Standing Lateral Raise",
+     "sets": [
+      {
+       "w": 35,
+       "r": 8,
+       "rir": 2
+      },
+      {
+       "w": 35,
+       "r": 8,
+       "rir": 2
+      },
+      {
+       "w": 35,
+       "r": 8,
+       "rir": 2
+      }
+     ]
+    }
+   ],
+   "notes": "UNFINISHED - stopped after lateral raise; pushdown, hammer curl and pec fly not recorded. Incline Chest Press deliberately reset to 10kg: at 32.5kg+ the start position could only be reached with momentum and full range of motion was not achievable, so the load was dropped to rebuild with strict full ROM. This is an intentional technique reset, NOT a logging error or a strength regression. It supersedes the unstick-block schedule for this lift."
+  },
+  {
+   "id": 1791226800000,
+   "day": 2,
+   "dayName": "Lower A (Quad)",
+   "programme": "Upper/Lower 4-5 Day",
+   "date": "2026-10-05T19:00:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "status": "finished",
+   "exercises": [
+    {
+     "name": "45\u00b0 Leg Press",
+     "sets": [
+      {
+       "w": 150,
+       "r": 12
+      },
+      {
+       "w": 150,
+       "r": 12
+      },
+      {
+       "w": 150,
+       "r": 12
+      }
+     ],
+     "notes": "Up from 140, straight to target. Next: 160"
+    },
+    {
+     "name": "Single-Leg Press",
+     "sets": [
+      {
+       "w": 50,
+       "r": 8
+      },
+      {
+       "w": 50,
+       "r": 8
+      },
+      {
+       "w": 50,
+       "r": 8
+      }
+     ],
+     "notes": "Big jump from 30x12. Strict, no assistance from the other leg; left leg first. Set 1 confirmed 8 reps each leg; sets 2-3 reps not reported, recorded as 8."
+    },
+    {
+     "name": "Gym80 Lying Leg Curl",
+     "sets": [
+      {
+       "w": 35,
+       "r": 12
+      },
+      {
+       "w": 35,
+       "r": 12
+      },
+      {
+       "w": 35,
+       "r": 12
+      }
+     ],
+     "notes": "Up from 32.5. No lower-back issue reported. Next: 37.5"
+    },
+    {
+     "name": "Booty Booster",
+     "sets": [
+      {
+       "w": 110,
+       "r": 12
+      },
+      {
+       "w": 110,
+       "r": 12
+      },
+      {
+       "w": 110,
+       "r": 12
+      }
+     ],
+     "notes": "Next: 115"
+    },
+    {
+     "name": "Standing Calf Raise (RPL-5405 plate-loaded)",
+     "sets": [
+      {
+       "w": 80,
+       "r": 12
+      },
+      {
+       "w": 80,
+       "r": 12
+      },
+      {
+       "w": 80,
+       "r": 12
+      }
+     ],
+     "notes": "Went above the 70kg target. Hold 80 and build to 15"
+    }
+   ],
+   "notes": "No cardio - gym closing."
+  },
+  {
+   "id": 1791397800000,
+   "day": 3,
+   "dayName": "Upper B (Vertical/Shoulder)",
+   "programme": "Upper/Lower 4-5 Day",
+   "date": "2026-10-07T18:30:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "status": "finished",
+   "exercises": [
+    {
+     "name": "Gym80 Plate-Loaded Shoulder Press",
+     "sets": [
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      }
+     ],
+     "notes": "NEW machine - not comparable to Nautilus Shoulder Press. 10kg each side (20kg loaded). Set 1 had a shortened bottom range; sets 2-3 full depth. Start position is the hard part. Set 3 reps not reported, recorded as 8. Build 8->12 at full depth."
+    },
+    {
+     "name": "Row \u00b7 Nautilus Leverage",
+     "sets": [
+      {
+       "w": 45,
+       "r": 8
+      },
+      {
+       "w": 45,
+       "r": 8
+      },
+      {
+       "w": 45,
+       "r": 8
+      }
+     ],
+     "notes": "Same as last time. Build to 12."
+    },
+    {
+     "name": "Machine Dip",
+     "sets": [
+      {
+       "w": 90,
+       "r": 12
+      },
+      {
+       "w": 90,
+       "r": 12
+      },
+      {
+       "w": 90,
+       "r": 12
+      }
+     ],
+     "notes": "Hit the unstick-block week-4 target (90x12) a week early. Dip unstuck. Next: 95."
+    },
+    {
+     "name": "Cable Face Pull",
+     "sets": [
+      {
+       "w": 35,
+       "r": 8
+      },
+      {
+       "w": 35,
+       "r": 8
+      },
+      {
+       "w": 35,
+       "r": 8
+      }
+     ],
+     "notes": "Same as last time. Build to 12."
+    },
+    {
+     "name": "Reverse Pec Deck",
+     "sets": [
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 35,
+       "r": 8
+      },
+      {
+       "w": 35,
+       "r": 8
+      }
+     ],
+     "notes": "40 very hard at slow tempo; dropped to 35 for sets 2-3 to keep the slow eccentric. Next: start at 35, build to 12."
+    },
+    {
+     "name": "Nautilus Curl",
+     "sets": [
+      {
+       "w": 41,
+       "r": 8
+      },
+      {
+       "w": 41,
+       "r": 8
+      },
+      {
+       "w": 41,
+       "r": 8
+      }
+     ],
+     "notes": "First time 41 done for 3x8 with acceptable ROM (failed at 6 on 16 Aug, would not move on 16 Sep). New working weight; build to 12 and tighten ROM."
+    },
+    {
+     "name": "Overhead Extension \u00b7 Jordan handle",
+     "sets": [
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      }
+     ],
+     "notes": "Absolute limit. Getting 30kg into the overhead start position felt unsafe. Do NOT increase further on this setup; progress by reps, and switch to a variation without the awkward start if it stalls."
+    }
+   ],
+   "notes": "Machine Dip cleared its unstick schedule early. Shoulder press moved to a new Gym80 plate-loaded machine."
+  },
+  {
+   "id": 1791567000000,
+   "day": 4,
+   "dayName": "Lower B (Hinge/Posterior)",
+   "programme": "Upper/Lower 4-5 Day",
+   "date": "2026-10-09T17:30:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "status": "finished",
+   "exercises": [
+    {
+     "name": "RDL \u00b7 straps",
+     "sets": [
+      {
+       "w": 70,
+       "r": 8
+      },
+      {
+       "w": 70,
+       "r": 8
+      },
+      {
+       "w": 70,
+       "r": 8
+      }
+     ],
+     "notes": "Went above the 65 target. Form held, but felt the lower back was at risk of injury. DROP TO 65 next time and build reps there."
+    },
+    {
+     "name": "Back Extension",
+     "sets": [
+      {
+       "w": 0,
+       "r": 12
+      },
+      {
+       "w": 0,
+       "r": 12
+      },
+      {
+       "w": 0,
+       "r": 12
+      }
+     ],
+     "notes": "Kept at bodyweight (no plate) because the RDL had already loaded the lower back."
+    },
+    {
+     "name": "Gym80 Lying Leg Curl",
+     "sets": [
+      {
+       "w": 35,
+       "r": 12
+      },
+      {
+       "w": 35,
+       "r": 12
+      },
+      {
+       "w": 35,
+       "r": 12
+      }
+     ],
+     "notes": "Clean, no back issue. Next: 37.5 if back stays quiet."
+    },
+    {
+     "name": "45\u00b0 Leg Press \u00b7 light day",
+     "sets": [
+      {
+       "w": 130,
+       "r": 10
+      },
+      {
+       "w": 130,
+       "r": 10
+      },
+      {
+       "w": 130,
+       "r": 10
+      }
+     ],
+     "notes": "Prescribed 130 x 10-12. Reported only as 'done as suggested'; exact reps not given, so recorded at the bottom of the prescribed range."
+    },
+    {
+     "name": "Abs",
+     "sets": [
+      {
+       "w": 50,
+       "r": 8
+      },
+      {
+       "w": 50,
+       "r": 8
+      },
+      {
+       "w": 50,
+       "r": 8
+      }
+     ],
+     "notes": "Prescribed 50, build toward 12. Reported only as 'done as suggested'; exact reps not given, so recorded at the bottom of the prescribed range."
+    }
+   ],
+   "cardio": {
+    "type": "unspecified",
+    "minutes": 15,
+    "notes": "Prescribed 15 min; reported as done."
+   },
+   "notes": "Lower-back caution flagged on RDL at 70kg."
+  },
+  {
+   "id": 1791826200000,
+   "day": 1,
+   "dayName": "Upper A (Horizontal)",
+   "programme": "Upper/Lower 4-5 Day",
+   "date": "2026-10-12T17:30:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "status": "finished",
+   "exercises": [
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 15.0,
+       "r": 10
+      },
+      {
+       "w": 15.0,
+       "r": 10
+      },
+      {
+       "w": 15.0,
+       "r": 10
+      },
+      {
+       "w": 15.0,
+       "r": 10
+      }
+     ],
+     "notes": "Full-ROM reset continued. Close to failure after rep 9 on each set - true full range is far harder than the old partial reps at 32.5. Build to 12x4 then add load. Weight converted from per-side to total (x2)."
+    },
+    {
+     "name": "Lat Pulldown",
+     "sets": [
+      {
+       "w": 50,
+       "r": 12
+      },
+      {
+       "w": 50,
+       "r": 12
+      },
+      {
+       "w": 50,
+       "r": 12
+      }
+     ],
+     "notes": "Full-ROM reset weight. 100% ROM with extra-slow eccentrics; felt light. Next: 55."
+    },
+    {
+     "name": "Gym80 55\u00b0 Row",
+     "sets": [
+      {
+       "w": 45,
+       "r": 9
+      },
+      {
+       "w": 45,
+       "r": 10
+      },
+      {
+       "w": 45,
+       "r": 12
+      }
+     ],
+     "notes": "Rep PR - beats 8/8/12. Move to 47.5 once all three sets reach 12."
+    },
+    {
+     "name": "Hoist Pec Fly",
+     "sets": [
+      {
+       "w": 20.4,
+       "r": 12
+      },
+      {
+       "w": 20.4,
+       "r": 12
+      },
+      {
+       "w": 20.4,
+       "r": 12
+      },
+      {
+       "w": 43,
+       "r": 12
+      }
+     ],
+     "notes": "First three sets done at 45 lb (20.4 kg) by mistake - machine set to lbs. Then 43 kg x12 x1, above the 40 kg reset target. Next: 43 kg x12x3."
+    }
+   ],
+   "notes": "Deliberately shortened session - low motivation day. Lateral raise, pushdown and hammer curl skipped by choice. Still produced a rep PR on the row and comfortable 12s on the reset lifts."
+  },
+  {
+   "id": 1791999000000,
+   "day": 2,
+   "dayName": "Lower A (Quad)",
+   "programme": "Upper/Lower Short (35-40 min)",
+   "date": "2026-10-14T17:30:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "status": "finished",
+   "exercises": [
+    {
+     "name": "45\u00b0 Leg Press",
+     "sets": [
+      {
+       "w": 160,
+       "r": 8
+      },
+      {
+       "w": 160,
+       "r": 10
+      },
+      {
+       "w": 160,
+       "r": 10
+      }
+     ],
+     "notes": "New top weight with 3s eccentric. Hold 160, build to 12."
+    },
+    {
+     "name": "Booty Booster",
+     "sets": [
+      {
+       "w": 115,
+       "r": 8
+      },
+      {
+       "w": 115,
+       "r": 8
+      },
+      {
+       "w": 115,
+       "r": 8
+      }
+     ],
+     "notes": "Up from 110x12. Hold 115, build to 12."
+    },
+    {
+     "name": "Gym80 Lying Leg Curl",
+     "sets": [
+      {
+       "w": 37.5,
+       "r": 8
+      },
+      {
+       "w": 37.5,
+       "r": 8
+      },
+      {
+       "w": 37.5,
+       "r": 8
+      }
+     ],
+     "notes": "Up from 35. Close to failure. No back issue reported. Hold 37.5, build to 12."
+    },
+    {
+     "name": "Standing Calf Raise",
+     "sets": [
+      {
+       "w": 80,
+       "r": 15
+      },
+      {
+       "w": 80,
+       "r": 15
+      },
+      {
+       "w": 80,
+       "r": 15
+      }
+     ],
+     "notes": "Hit top of 12-15 range on all sets. Next: 90."
+    }
+   ],
+   "notes": "First session on the new short programme. Abs not reported - treated as skipped."
+  },
+  {
+   "id": 1792096800000,
+   "day": 3,
+   "dayName": "Upper B (Vertical/Shoulder)",
+   "programme": "Upper/Lower Short (35-40 min)",
+   "date": "2026-10-15T20:40:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "status": "finished",
+   "exercises": [
+    {
+     "name": "Gym80 Pure Kraft Shoulder Press Dual",
+     "sets": [
+      {
+       "w": 20,
+       "r": 10
+      },
+      {
+       "w": 20,
+       "r": 10
+      },
+      {
+       "w": 20,
+       "r": 10
+      }
+     ],
+     "notes": "20kg total (10/side); neutral machine unavailable; elbows slightly forward"
+    },
+    {
+     "name": "Machine Dip",
+     "sets": [
+      {
+       "w": 95,
+       "r": 12
+      },
+      {
+       "w": 95,
+       "r": 12
+      },
+      {
+       "w": 95,
+       "r": 12
+      }
+     ],
+     "notes": "Cap at 95 for shoulders; progress via 4s eccentric, 1s bottom pause, build to 15"
+    },
+    {
+     "name": "Standing Lateral Raise",
+     "sets": [
+      {
+       "w": 35,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      }
+     ],
+     "notes": "35 poor form; start at 30 next time"
+    },
+    {
+     "name": "Cable Face Pull",
+     "sets": [
+      {
+       "w": 25.5,
+       "r": 12
+      },
+      {
+       "w": 25.5,
+       "r": 12
+      },
+      {
+       "w": 25.5,
+       "r": 12
+      }
+     ],
+     "notes": "Dropped from 35 (leaning hard); strict, slow, no lean"
+    },
+    {
+     "name": "Nautilus Curl",
+     "sets": [
+      {
+       "w": 41,
+       "r": 8
+      },
+      {
+       "w": 41,
+       "r": 8
+      },
+      {
+       "w": 41,
+       "r": 8
+      }
+     ],
+     "notes": "Failing at rep 7-8; hold 41, stop short of failure, add weight at 10 clean reps"
+    },
+    {
+     "name": "Overhead Extension (Jordan)",
+     "sets": [
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 22.5,
+       "r": 12
+      },
+      {
+       "w": 22.5,
+       "r": 12
+      }
+     ],
+     "notes": "30 poor ROM and unsafe start position; new start weight 22.5"
+    }
+   ],
+   "notes": "First Upper B on short programme. Several full-ROM resets (lateral raise, face pull, overhead extension)."
+  },
+  {
+   "id": 1792238400000,
+   "day": 4,
+   "dayName": "Lower B (Hinge/Posterior)",
+   "programme": "Upper/Lower Short (35-40 min)",
+   "date": "2026-10-17T12:00:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "status": "finished",
+   "exercises": [
+    {
+     "name": "RDL \u00b7 straps",
+     "sets": [
+      {
+       "w": 60,
+       "r": 12
+      },
+      {
+       "w": 60,
+       "r": 12
+      },
+      {
+       "w": 60,
+       "r": 12
+      }
+     ],
+     "notes": "Capped at 60 permanently for lower back; progress via 4s eccentric + 2s pause only"
+    },
+    {
+     "name": "45\u00b0 Leg Press",
+     "sets": [
+      {
+       "w": 130,
+       "r": 12
+      },
+      {
+       "w": 130,
+       "r": 12
+      },
+      {
+       "w": 130,
+       "r": 12
+      }
+     ],
+     "notes": "Real slow, deeper than normal; muscle burn reps 11-12 (no joint pain). Set 3 reps assumed 12"
+    },
+    {
+     "name": "Gym80 Lying Leg Curl",
+     "sets": [
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      }
+     ],
+     "notes": "Dropped from 37.5 for full ROM and slow tempo"
+    }
+   ],
+   "notes": "Ran the 3-exercise minimum; Back Extension and Abs skipped (lower back tired). 4th session of the week. Paul's insight: he had been chasing weight at the expense of form. New rule: a rep only counts with full ROM, 3s eccentric, no body English, and a safe start position; add weight only at 12x3 counted reps. Session time is a placeholder. Session time unknown (placeholder 12:00Z)."
+  },
+  {
+   "day": 1,
+   "dayName": "Upper A (Horizontal)",
+   "programme": "Upper/Lower Short (35-40 min)",
+   "date": "2026-10-20T19:00:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "status": "finished",
+   "exercises": [
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 15,
+       "r": 8
+      },
+      {
+       "w": 15,
+       "r": 8
+      },
+      {
+       "w": 15,
+       "r": 8
+      }
+     ],
+     "notes": "15 total (7.5/side); set 1 close to failure; slow full ROM"
+    },
+    {
+     "name": "Gym80 55\u00b0 Row",
+     "sets": [
+      {
+       "w": 35,
+       "r": 12
+      },
+      {
+       "w": 35,
+       "r": 12
+      },
+      {
+       "w": 35,
+       "r": 12
+      }
+     ],
+     "notes": "Dropped from 45 for perfect ROM; 1-2 RIR"
+    },
+    {
+     "name": "Lat Pulldown",
+     "sets": [
+      {
+       "w": 52,
+       "r": 12
+      },
+      {
+       "w": 52,
+       "r": 12
+      },
+      {
+       "w": 52,
+       "r": 12
+      }
+     ],
+     "notes": "Slow, perfect form, tough"
+    },
+    {
+     "name": "Gym80 Pec Fly",
+     "sets": [
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      }
+     ],
+     "notes": "Hoist busy; Gym80 feels harder than Hoist; sets 2-3 reps assumed 12"
+    },
+    {
+     "name": "V-Bar Pushdown",
+     "sets": [
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 10
+      },
+      {
+       "w": 25,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Cable Hammer Curl",
+     "sets": [
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      }
+     ],
+     "notes": "25 poor ROM; 20 close to failure"
+    }
+   ],
+   "notes": "Form rule applied: weights dropped for full ROM, 3s eccentric, no body English. Session time unknown (placeholder 19:00Z).",
+   "id": 1792522800000
+  },
+  {
+   "day": 2,
+   "dayName": "Lower A (Quad)",
+   "programme": "Upper/Lower Short (35-40 min)",
+   "date": "2026-10-21T19:00:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "status": "finished",
+   "exercises": [
+    {
+     "name": "45\u00b0 Leg Press",
+     "sets": [
+      {
+       "w": 150,
+       "r": 12
+      },
+      {
+       "w": 150,
+       "r": 12
+      },
+      {
+       "w": 150,
+       "r": 12
+      }
+     ],
+     "notes": "Slow, deep; next 160"
+    },
+    {
+     "name": "Booty Booster",
+     "sets": [
+      {
+       "w": 95,
+       "r": 12
+      },
+      {
+       "w": 95,
+       "r": 8
+      },
+      {
+       "w": 95,
+       "r": 8
+      }
+     ],
+     "notes": "Dropped from 115 to avoid injury; slow"
+    },
+    {
+     "name": "Gym80 Lying Leg Curl",
+     "sets": [
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      }
+     ],
+     "notes": "Slow full ROM; next 32.5"
+    }
+   ],
+   "notes": "Calf Raise and Abs results not reported. Session time unknown (placeholder 19:00Z).",
+   "id": 1792609200000
+  },
+  {
+   "day": 0,
+   "dayName": "Hotel Full Body (one-off)",
+   "programme": "One-off travel session",
+   "date": "2026-10-27T19:00:00.000Z",
+   "location": "Hotel gym, Frankfurt",
+   "source": "hotel",
+   "status": "finished",
+   "exercises": [
+    {
+     "name": "Goblet Squat",
+     "sets": [
+      {
+       "w": 24,
+       "r": 12
+      },
+      {
+       "w": 24,
+       "r": 12
+      },
+      {
+       "w": 24,
+       "r": 12
+      }
+     ],
+     "notes": "Right weight, 1-2 RIR"
+    },
+    {
+     "name": "Dumbbell Press (low incline, neutral grip)",
+     "sets": [
+      {
+       "w": 12.5,
+       "r": 12
+      },
+      {
+       "w": 12.5,
+       "r": 12
+      },
+      {
+       "w": 12.5,
+       "r": 10
+      }
+     ],
+     "notes": "12.5 each side; bench 15-30 deg; close to failure"
+    },
+    {
+     "name": "Chest-supported Dumbbell Row",
+     "sets": [
+      {
+       "w": 12.5,
+       "r": null
+      },
+      {
+       "w": 12.5,
+       "r": null
+      },
+      {
+       "w": 12.5,
+       "r": null
+      }
+     ],
+     "notes": "12.5 each; reps not counted; ~10s per rep, ~4 min per set"
+    },
+    {
+     "name": "Dumbbell RDL",
+     "sets": [
+      {
+       "w": 12.5,
+       "r": 12
+      },
+      {
+       "w": 12.5,
+       "r": 12
+      }
+     ],
+     "notes": "12.5 each, slow tempo"
+    },
+    {
+     "name": "Dumbbell Hammer Curl",
+     "sets": [
+      {
+       "w": 12.5,
+       "r": 8
+      },
+      {
+       "w": 12.5,
+       "r": 8
+      }
+     ],
+     "notes": "12.5 each"
+    }
+   ],
+   "notes": "Ran out of time; face pull / lateral raise / pushdown not done. Session time unknown (placeholder 19:00Z).",
+   "id": 1793127600000
+  },
+  {
+   "day": 3,
+   "dayName": "Upper B (Vertical/Shoulder)",
+   "programme": "Upper/Lower Short (35-40 min)",
+   "date": "2026-11-03T19:00:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "status": "finished",
+   "exercises": [
+    {
+     "name": "Gym80 3043 Dual Shoulder Press (stack)",
+     "sets": [
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      }
+     ],
+     "notes": "First time on the stack machine; next 30"
+    },
+    {
+     "name": "Machine Dip",
+     "sets": [
+      {
+       "w": 95,
+       "r": 8
+      },
+      {
+       "w": 95,
+       "r": 8
+      },
+      {
+       "w": 95,
+       "r": 8
+      }
+     ],
+     "notes": "4s eccentric + 1s pause; capped at 95"
+    },
+    {
+     "name": "Standing Lateral Raise",
+     "sets": [
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      }
+     ],
+     "notes": "Good form, tough"
+    },
+    {
+     "name": "Cable Face Pull",
+     "sets": [
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      }
+     ],
+     "notes": "Staggered stance, fixed slight lean"
+    }
+   ],
+   "notes": "First session after a week off (motivation slump). Curl/Overhead Extension superset skipped (time). Session time unknown (placeholder 19:00Z).",
+   "id": 1793732400000
+  },
+  {
+   "day": 4,
+   "dayName": "Lower B (Hinge/Posterior)",
+   "programme": "Upper/Lower Short (35-40 min)",
+   "date": "2026-11-06T19:00:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "status": "finished",
+   "exercises": [
+    {
+     "name": "RDL \u00b7 straps",
+     "sets": [
+      {
+       "w": 50,
+       "r": 12
+      },
+      {
+       "w": 50,
+       "r": 12
+      },
+      {
+       "w": 50,
+       "r": 12
+      }
+     ],
+     "notes": "Challenging but back stable; 50 is new working weight, progress via tempo"
+    },
+    {
+     "name": "45\u00b0 Leg Press",
+     "sets": [
+      {
+       "w": 130,
+       "r": 12
+      },
+      {
+       "w": 130,
+       "r": 12
+      },
+      {
+       "w": 130,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Lying Leg Curl",
+     "sets": [
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      }
+     ],
+     "notes": "Legs spent"
+    }
+   ],
+   "notes": "Low-motivation day; went anyway and did the 3-exercise minimum. Back Extension and Abs skipped. Session time unknown (placeholder 19:00Z).",
+   "id": 1793991600000
+  },
+  {
+   "day": 1,
+   "dayName": "Upper A (Horizontal)",
+   "programme": "Upper/Lower Short (35-40 min)",
+   "date": "2026-11-07T19:00:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "status": "finished",
+   "exercises": [
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 15,
+       "r": 10
+      },
+      {
+       "w": 15,
+       "r": 10
+      },
+      {
+       "w": 15,
+       "r": 10
+      }
+     ],
+     "notes": "15 total"
+    },
+    {
+     "name": "Gym80 55\u00b0 Row",
+     "sets": [
+      {
+       "w": 37.5,
+       "r": 8
+      },
+      {
+       "w": 37.5,
+       "r": 8
+      },
+      {
+       "w": 37.5,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Lat Pulldown",
+     "sets": [
+      {
+       "w": 52,
+       "r": 12
+      },
+      {
+       "w": 52,
+       "r": 12
+      },
+      {
+       "w": 52,
+       "r": 12
+      }
+     ],
+     "notes": "2nd time 12x3; next 55"
+    },
+    {
+     "name": "Hoist Pec Fly",
+     "sets": [
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      },
+      {
+       "w": 40,
+       "r": 8
+      }
+     ],
+     "notes": "'As suggested' - start weight 40 and minimum 8 reps assumed; actual not given"
+    },
+    {
+     "name": "V-Bar Pushdown",
+     "sets": [
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      }
+     ],
+     "notes": "'As suggested' - minimum 8 reps assumed"
+    },
+    {
+     "name": "Cable Hammer Curl",
+     "sets": [
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      }
+     ],
+     "notes": "'As suggested' - minimum 8 reps assumed"
+    }
+   ],
+   "notes": "Hoist chosen as permanent Pec Fly machine. Session time unknown (placeholder 19:00Z).",
+   "id": 1794078000000
+  },
+  {
+   "day": 5,
+   "dayName": "Full Body A",
+   "programme": "Full Body 2-day (6 exercises)",
+   "date": "2026-11-11T19:00:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "status": "finished",
+   "exercises": [
+    {
+     "name": "45\u00b0 Leg Press",
+     "sets": [
+      {
+       "w": 150,
+       "r": 12
+      },
+      {
+       "w": 150,
+       "r": 12
+      },
+      {
+       "w": 150,
+       "r": 12
+      }
+     ],
+     "notes": "Next 160"
+    },
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 15,
+       "r": 12
+      },
+      {
+       "w": 15,
+       "r": 10
+      },
+      {
+       "w": 15,
+       "r": 10
+      }
+     ],
+     "notes": "15 total"
+    },
+    {
+     "name": "Lat Pulldown",
+     "sets": [
+      {
+       "w": 61,
+       "r": 8
+      },
+      {
+       "w": 61,
+       "r": 8
+      },
+      {
+       "w": 61,
+       "r": 8
+      }
+     ],
+     "notes": "Jumped from 52"
+    },
+    {
+     "name": "Gym80 Lying Leg Curl",
+     "sets": [
+      {
+       "w": 32.5,
+       "r": 12
+      },
+      {
+       "w": 32.5,
+       "r": 12
+      },
+      {
+       "w": 32.5,
+       "r": 12
+      }
+     ],
+     "notes": "Next 35"
+    },
+    {
+     "name": "Gym80 3043 Dual Shoulder Press (stack)",
+     "sets": [
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Curl",
+     "sets": [
+      {
+       "w": 41,
+       "r": 8
+      },
+      {
+       "w": 41,
+       "r": 8
+      },
+      {
+       "w": 41,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "V-Bar Pushdown",
+     "sets": [
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      }
+     ],
+     "notes": "'As suggested' - logged at prescribed minimum 8 reps; actual reps not given"
+    }
+   ],
+   "notes": "First session of new 2-day full-body split. Session time unknown (placeholder 19:00Z).",
+   "id": 1794423600000
+  },
+  {
+   "day": 6,
+   "dayName": "Full Body B",
+   "programme": "Full Body 2-day (6 exercises)",
+   "date": "2026-11-17T19:00:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "status": "finished",
+   "exercises": [
+    {
+     "name": "RDL (no straps)",
+     "sets": [
+      {
+       "w": 50,
+       "r": 12
+      },
+      {
+       "w": 50,
+       "r": 8
+      },
+      {
+       "w": 50,
+       "r": 10
+      }
+     ],
+     "notes": "Forgot straps; sets 2-3 limited by grip, not hamstrings"
+    },
+    {
+     "name": "Gym80 55\u00b0 Row",
+     "sets": [
+      {
+       "w": 37.5,
+       "r": 10
+      },
+      {
+       "w": 37.5,
+       "r": 8
+      },
+      {
+       "w": 37.5,
+       "r": 10
+      }
+     ]
+    },
+    {
+     "name": "Hoist Pec Fly",
+     "sets": [
+      {
+       "w": 39,
+       "r": 12
+      },
+      {
+       "w": 39,
+       "r": 12
+      },
+      {
+       "w": 39,
+       "r": 12
+      }
+     ],
+     "notes": "Next ~43"
+    },
+    {
+     "name": "Standing Lateral Raise",
+     "sets": [
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      }
+     ],
+     "notes": "2nd time 12x3; next 30"
+    },
+    {
+     "name": "Cable Face Pull",
+     "sets": [
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      }
+     ],
+     "notes": "'As suggested' - logged as prescribed 25x12x3"
+    }
+   ],
+   "notes": "First session in 6 days. Booty Booster skipped (machines busy). Session time unknown (placeholder 19:00Z).",
+   "id": 1794942000000
+  },
+  {
+   "day": 0,
+   "dayName": "Upper Body (ad hoc - lower back/hamstrings sore)",
+   "programme": "Full Body 2-day (6 exercises)",
+   "date": "2026-11-22T19:00:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "status": "finished",
+   "exercises": [
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 15,
+       "r": 8
+      },
+      {
+       "w": 15,
+       "r": 8
+      },
+      {
+       "w": 15,
+       "r": 8
+      }
+     ],
+     "notes": "15 total"
+    },
+    {
+     "name": "Lat Pulldown",
+     "sets": [
+      {
+       "w": 61,
+       "r": 8
+      },
+      {
+       "w": 61,
+       "r": 8
+      },
+      {
+       "w": 61,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 3043 Dual Shoulder Press (stack)",
+     "sets": [
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 55\u00b0 Row",
+     "sets": [
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      }
+     ],
+     "notes": "Dropped from 37.5; low-energy day"
+    },
+    {
+     "name": "Hoist Pec Fly",
+     "sets": [
+      {
+       "w": 43,
+       "r": 8
+      },
+      {
+       "w": 43,
+       "r": 8
+      },
+      {
+       "w": 43,
+       "r": 8
+      }
+     ],
+     "notes": "Up from 39"
+    },
+    {
+     "name": "V-Bar Pushdown",
+     "sets": [
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      },
+      {
+       "w": 25,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Curl",
+     "sets": [
+      {
+       "w": 36,
+       "r": 8
+      },
+      {
+       "w": 41,
+       "r": 6
+      },
+      {
+       "w": 41,
+       "r": 8
+      }
+     ]
+    }
+   ],
+   "notes": "Lower back and hamstrings sore, so upper body only, all seated/chest-supported. Low-energy day. Session time unknown (placeholder 19:00Z).",
+   "id": 1795374000000
+  },
+  {
+   "id": 1795978800000,
+   "day": 0,
+   "dayName": "Upper Body (back-safe, ad hoc)",
+   "programme": "Full Body 2-day (6 exercises)",
+   "date": "2026-11-29T19:00:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "status": "finished",
+   "exercises": [
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 17.5,
+       "r": 12
+      },
+      {
+       "w": 17.5,
+       "r": 12
+      },
+      {
+       "w": 17.5,
+       "r": 12
+      }
+     ],
+     "notes": "Total weight; new best since full-ROM reset (up from 15)"
+    },
+    {
+     "name": "Lat Pulldown",
+     "sets": [
+      {
+       "w": 61,
+       "r": 8
+      },
+      {
+       "w": 52,
+       "r": 12
+      },
+      {
+       "w": 52,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 3043 Dual Shoulder Press (stack)",
+     "sets": [
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Hoist Pec Fly",
+     "sets": [
+      {
+       "w": 43,
+       "r": 13
+      },
+      {
+       "w": 43,
+       "r": 8
+      },
+      {
+       "w": 43,
+       "r": 8
+      }
+     ],
+     "notes": "Needs longer rest between sets"
+    }
+   ],
+   "notes": "Lower back sore (2nd week running) - seated/back-supported only. Stopped after 4 exercises. First session in a week. Session time unknown (placeholder 19:00Z)."
+  },
+  {
+   "id": 1796151600000,
+   "day": 0,
+   "dayName": "Back-safe Full Body (ad hoc)",
+   "programme": "Full Body 2-day (6 exercises)",
+   "date": "2026-12-01T19:00:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "status": "finished",
+   "exercises": [
+    {
+     "name": "Leg Extension",
+     "sets": [
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      }
+     ],
+     "notes": "New exercise; no spinal load"
+    },
+    {
+     "name": "Gym80 55\u00b0 Row",
+     "sets": [
+      {
+       "w": 30,
+       "r": 10
+      },
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Cable Face Pull (seated/kneeling)",
+     "sets": [
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Seated Lateral Raise",
+     "sets": [
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      }
+     ],
+     "notes": "Next: go up"
+    },
+    {
+     "name": "Nautilus Curl",
+     "sets": [
+      {
+       "w": 41,
+       "r": 8
+      },
+      {
+       "w": 36,
+       "r": 8
+      },
+      {
+       "w": 36,
+       "r": 8
+      }
+     ],
+     "notes": "41 poor form; 36 fuller ROM = new working weight"
+    }
+   ],
+   "notes": "Lower back better but not right. Lying Leg Curl skipped. Pushdown not reported. Session time unknown (placeholder 19:00Z)."
+  },
+  {
+   "id": 1796756400000,
+   "day": 0,
+   "dayName": "Quick Back-safe Session (ad hoc)",
+   "programme": "Full Body 2-day (6 exercises)",
+   "date": "2026-12-08T19:00:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "status": "finished",
+   "exercises": [
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      },
+      {
+       "w": 20,
+       "r": 12
+      }
+     ],
+     "notes": "Total weight; up from 17.5"
+    },
+    {
+     "name": "Lat Pulldown",
+     "sets": [
+      {
+       "w": 61,
+       "r": 8
+      },
+      {
+       "w": 52,
+       "r": 12
+      },
+      {
+       "w": 52,
+       "r": 12
+      }
+     ],
+     "notes": "Stack jumps 52 -> 61; nail 52x12x3 first"
+    },
+    {
+     "name": "Leg Extension",
+     "sets": [
+      {
+       "w": 30,
+       "r": 15
+      },
+      {
+       "w": 30,
+       "r": 15
+      },
+      {
+       "w": 30,
+       "r": 15
+      }
+     ],
+     "notes": "Next 35"
+    },
+    {
+     "name": "Nautilus Leverage Shoulder Press (plate-loaded)",
+     "sets": [
+      {
+       "w": 20,
+       "r": 10
+      },
+      {
+       "w": 20,
+       "r": 10
+      },
+      {
+       "w": 20,
+       "r": 10
+      }
+     ],
+     "notes": "20 total plates (10/side); excludes ~6.8kg/arm lever weight. Gym80 3043 was busy"
+    }
+   ],
+   "notes": "Quick ~25 min session. Session time unknown (placeholder 19:00Z)."
+  },
+  {
+   "id": 1797102000000,
+   "day": 0,
+   "dayName": "Quick Full Body (low motivation)",
+   "programme": "Full Body 2-day (6 exercises)",
+   "date": "2026-12-12T19:00:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "status": "finished",
+   "exercises": [
+    {
+     "name": "45\u00b0 Leg Press",
+     "sets": [
+      {
+       "w": 130,
+       "r": 8
+      },
+      {
+       "w": 130,
+       "r": 8
+      },
+      {
+       "w": 130,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      }
+     ],
+     "notes": "Total weight"
+    },
+    {
+     "name": "Gym80 55\u00b0 Row",
+     "sets": [
+      {
+       "w": 30,
+       "r": 10
+      },
+      {
+       "w": 30,
+       "r": 10
+      }
+     ]
+    },
+    {
+     "name": "Lat Pulldown",
+     "sets": [
+      {
+       "w": 52,
+       "r": 12
+      },
+      {
+       "w": 52,
+       "r": 12
+      }
+     ]
+    }
+   ],
+   "notes": "Low motivation; quick 2-sets-each session (~20 min). Went anyway. Session time unknown (placeholder 19:00Z)."
+  },
+  {
+   "id": 1797447600000,
+   "day": 0,
+   "dayName": "Gap-filler (glutes/hamstrings/shoulders/arms)",
+   "programme": "Full Body 2-day (6 exercises)",
+   "date": "2026-12-16T19:00:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "status": "finished",
+   "exercises": [
+    {
+     "name": "Booty Booster",
+     "sets": [
+      {
+       "w": 100,
+       "r": 8
+      },
+      {
+       "w": 100,
+       "r": 8
+      },
+      {
+       "w": 100,
+       "r": 8
+      }
+     ],
+     "notes": "Up from 95"
+    },
+    {
+     "name": "Gym80 Lying Leg Curl",
+     "sets": [
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Gym80 3043 Dual Shoulder Press (stack)",
+     "sets": [
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 10
+      }
+     ],
+     "notes": "Machine assumed from weight"
+    },
+    {
+     "name": "Seated Lateral Raise",
+     "sets": [
+      {
+       "w": 32.5,
+       "r": 10
+      },
+      {
+       "w": 32.5,
+       "r": 10
+      }
+     ],
+     "notes": "Up from 30"
+    },
+    {
+     "name": "Cable Face Pull",
+     "sets": [
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      }
+     ],
+     "notes": "Standing; next 30"
+    },
+    {
+     "name": "V-Bar Pushdown",
+     "sets": [
+      {
+       "w": 25,
+       "r": 12
+      },
+      {
+       "w": 25,
+       "r": 12
+      }
+     ]
+    },
+    {
+     "name": "Nautilus Curl",
+     "sets": [
+      {
+       "w": 36,
+       "r": 8
+      },
+      {
+       "w": 36,
+       "r": 8
+      }
+     ]
+    }
+   ],
+   "notes": "40-min session targeting muscles missed earlier in the week. Mostly 2 sets per exercise. Session time unknown (placeholder 19:00Z)."
+  }
+ ],
+ "previousProgrammes": [
+  {
+   "name": "Upper/Lower 4-5 Day",
+   "from": "2026-08-14",
+   "to": "2026-10-13",
+   "summary": "Upper/Lower 4-5 day, 5-7 exercises per session, double progression. Replaced because sessions felt too long and motivation dropped; a shortened slow-tempo session on 12 Oct felt more effective and more enjoyable."
+  },
+  {
+   "name": "Upper/Lower Short (35-40 min)",
+   "startDate": "2026-10-14",
+   "why": "Paul found long sessions a grind and was losing motivation. A shortened session on 12 Oct with slow tempo and full ROM felt harder on the target muscles and far less of a chore. Adherence is the priority: the more he enjoys it, the more he goes.",
+   "frequency": "3-4 sessions per week. Rotate through the four sessions in order regardless of weekday: Upper A, Lower A, Upper B, Lower B, repeat. Missing a day just means the next session in the rotation.",
+   "sessionLength": "35-40 min including a 5 min warm-up",
+   "rules": [
+    "5 exercise slots per session, 3 working sets each (a superset counts as one slot)",
+    "8-12 reps, 3-second lowering on every rep, full range of motion",
+    "Stop each set 1-2 reps short of failure",
+    "About 90 seconds rest between sets",
+    "Progression: when all 3 sets reach 12 reps with full ROM, add the smallest available increment next time",
+    "Low-motivation day: do the first 3 exercises well and go home. It still counts."
+   ],
+   "cardio": "Not done in gym sessions. Comes from golf and walking on other days.",
+   "days": [
+    {
+     "name": "Upper A - Chest & Back",
+     "exercises": [
+      {
+       "name": "Incline Chest Press",
+       "start": "7.5 kg",
+       "sets": 3,
+       "reps": "8-12",
+       "note": "Full-ROM reset; build 10s to 12s, then add load"
+      },
+      {
+       "name": "Gym80 55\u00b0 Row",
+       "start": "45 kg",
+       "sets": 3,
+       "reps": "8-12",
+       "note": "Last: 9/10/12"
+      },
+      {
+       "name": "Lat Pulldown",
+       "start": "55 kg",
+       "sets": 3,
+       "reps": "8-12",
+       "note": "50 x12x3 felt light on 12 Oct"
+      },
+      {
+       "name": "Hoist Pec Fly",
+       "start": "43 kg",
+       "sets": 3,
+       "reps": "8-12",
+       "note": "Check the machine is in kg, not lb"
+      },
+      {
+       "name": "Superset: V-Bar Pushdown + Cable Hammer Curl",
+       "start": "25 kg / 25 kg",
+       "sets": 3,
+       "reps": "8-12",
+       "note": "Alternate without resting between the two"
+      }
+     ]
+    },
+    {
+     "name": "Lower A - Quads",
+     "exercises": [
+      {
+       "name": "45\u00b0 Leg Press",
+       "start": "160 kg",
+       "sets": 3,
+       "reps": "8-12",
+       "note": "Last: 150 x12x3"
+      },
+      {
+       "name": "Booty Booster",
+       "start": "115 kg",
+       "sets": 3,
+       "reps": "8-12"
+      },
+      {
+       "name": "Gym80 Lying Leg Curl",
+       "start": "37.5 kg",
+       "sets": 3,
+       "reps": "8-12",
+       "note": "Stop at any lower-back twinge"
+      },
+      {
+       "name": "Standing Calf Raise",
+       "start": "80 kg",
+       "sets": 3,
+       "reps": "12-15",
+       "note": "Build to 15"
+      },
+      {
+       "name": "Abs",
+       "start": "50 kg",
+       "sets": 3,
+       "reps": "8-12"
+      }
+     ]
+    },
+    {
+     "name": "Upper B - Shoulders & Arms",
+     "exercises": [
+      {
+       "name": "Nautilus Shoulder Press (neutral grip)",
+       "start": "46 kg",
+       "sets": 3,
+       "reps": "8-12",
+       "note": "Last: 46 x8x3"
+      },
+      {
+       "name": "Machine Dip (narrow grip)",
+       "start": "95 kg",
+       "sets": 3,
+       "reps": "8-12",
+       "note": "Cleared 90 x12x3"
+      },
+      {
+       "name": "Standing Lateral Raise",
+       "start": "35 kg",
+       "sets": 3,
+       "reps": "8-12",
+       "note": "Stuck at 8 - slow tempo, aim for 9-10"
+      },
+      {
+       "name": "Cable Face Pull",
+       "start": "35 kg",
+       "sets": 3,
+       "reps": "8-12",
+       "note": "Kept for posture; elbows high"
+      },
+      {
+       "name": "Superset: Nautilus Curl + Overhead Extension (Jordan)",
+       "start": "41 kg / 30 kg",
+       "sets": 3,
+       "reps": "8-12",
+       "note": "Overhead extension capped at 30 - add reps only"
+      }
+     ]
+    },
+    {
+     "name": "Lower B - Hinge",
+     "exercises": [
+      {
+       "name": "RDL with straps",
+       "start": "65 kg",
+       "sets": 3,
+       "reps": "8-12",
+       "note": "Dropped from 70 - lower back felt at risk"
+      },
+      {
+       "name": "45\u00b0 Leg Press (lighter)",
+       "start": "130 kg",
+       "sets": 3,
+       "reps": "8-12"
+      },
+      {
+       "name": "Gym80 Lying Leg Curl",
+       "start": "35 kg",
+       "sets": 3,
+       "reps": "8-12"
+      },
+      {
+       "name": "Back Extension",
+       "start": "bodyweight",
+       "sets": 3,
+       "reps": "8-12",
+       "note": "Add a plate only when the lower back is fully settled"
+      },
+      {
+       "name": "Abs",
+       "start": "50 kg",
+       "sets": 3,
+       "reps": "8-12"
+      }
+     ]
+    }
+   ],
+   "removed": {
+    "Single-Leg Press": "Paul dislikes it. Note: it was the only exercise working the left/right leg imbalance.",
+    "Reverse Pec Deck": "Overlaps with Face Pull; Face Pull kept for posture.",
+    "Nautilus Leverage Row": "One row on Upper A plus the pulldown is enough; also stops the machine-switching."
+   },
+   "changelog": [
+    "2026-10-14: Switched to short Upper/Lower (5 slots, 35-40 min, slow tempo). Cardio moved outside the gym."
+   ],
+   "notes": [
+    "15 Oct updates (Upper B): Shoulder press alt = Gym80 Pure Kraft Dual 10/side; Machine Dip capped 95 (progress tempo/pause/reps to 15); Lateral Raise start 30; Face Pull start 25.5 strict, no lean; Nautilus Curl 41 hold; Overhead Extension start 22.5 (was 30).",
+    "17 Oct: RDL capped at 60 (no further load increases; progress via tempo). Leg Curl working weight 30. FORM RULE: a rep only counts with full ROM, 3s eccentric, no body English and a safe start position; add weight only after 12x3 counted reps."
+   ],
+   "endDate": "2026-11-10"
+  }
+ ]
+}
