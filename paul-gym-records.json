@@ -73,17 +73,19 @@
   ]
  },
  "programme": {
-  "name": "Full Body 2-day (6 exercises)",
-  "startDate": "2026-11-11",
-  "why": "Fewer, full-body sessions to fit a busy schedule and a motivation slump; 2 sessions a week cover everything.",
-  "frequency": "2 sessions per week (aim Wed + Sat); alternate A and B.",
-  "sessionLength": "35-40 min",
+  "name": "Enjoy & Grow (3-session rotation, supersets)",
+  "startDate": "2026-12-19",
+  "why": "Sessions had become painful (burn) and boring and Paul was forcing himself to go. In May-Jul he enjoyed long, varied, moderate-effort sessions. Priority is now enjoyment and adherence to keep muscle while on Mounjaro (since Oct 2025).",
+  "frequency": "2-3 sessions per week, rotating A -> B -> C regardless of weekday.",
+  "sessionLength": "35-45 min",
   "rules": [
-   "6 exercises (4 upper, 2 lower), 3 working sets each",
-   "8-12 reps, 3s eccentric, full ROM, stop 1-2 reps short of failure",
-   "FORM RULE: a rep only counts with full ROM, 3s eccentric, no body English and a safe start position; add weight only after 12x3 counted reps",
-   "Low-motivation day: do the first 3 exercises and go home",
-   "Sore lower back/hamstrings: swap to an all-seated upper body day"
+   "Stop 3 reps short of failure (RIR 3)",
+   "8-12 reps (calves/leg extension up to 15)",
+   "2 sets per exercise, exercises paired as supersets; 3rd set optional on good days",
+   "About 2s lowering, full ROM; strict 3-4s lowering only on capped lifts (RDL, Machine Dip, Overhead Extension)",
+   "Add ~5% once both sets hit 12 with good form at RIR 3",
+   "Minimum session: first pair only, still counts",
+   "Swap out any exercise he dislikes"
   ],
   "caps": {
    "Machine Dip": "95 (progress via tempo/pause/reps)",
@@ -92,60 +94,113 @@
   },
   "days": [
    {
-    "name": "Full Body A",
+    "name": "A: Press & Pull",
     "exercises": [
      {
       "name": "45\u00b0 Leg Press",
-      "next": "160"
-     },
-     {
-      "name": "Incline Chest Press",
-      "next": "15 total, build to 12"
+      "next": "130"
      },
      {
       "name": "Lat Pulldown",
-      "next": "61, build to 12"
+      "next": "52"
      },
      {
-      "name": "Gym80 Lying Leg Curl",
+      "name": "Incline Chest Press",
+      "next": "20 total"
+     },
+     {
+      "name": "Gym80 55\u00b0 Row",
+      "next": "30"
+     },
+     {
+      "name": "Hoist Pec Fly",
+      "next": "43"
+     },
+     {
+      "name": "Leg Extension",
       "next": "35"
      },
      {
-      "name": "Gym80 3043 Dual Shoulder Press (stack)",
-      "next": "30, build to 12"
+      "name": "Nautilus Curl",
+      "next": "36"
      },
      {
-      "name": "Superset: V-Bar Pushdown + Bicep Curl (Nautilus or cable)",
-      "next": "25 + 41"
+      "name": "V-Bar Pushdown",
+      "next": "25"
      }
     ]
    },
    {
-    "name": "Full Body B",
+    "name": "B: Glutes, Shoulders & Back",
     "exercises": [
      {
-      "name": "RDL with straps",
-      "next": "50"
-     },
-     {
-      "name": "Gym80 55\u00b0 Row",
-      "next": "37.5 (30 on a tired day)"
-     },
-     {
-      "name": "Hoist Pec Fly",
-      "next": "43, build to 12 (Hoist is the chosen fly machine)"
-     },
-     {
       "name": "Booty Booster",
-      "next": "95"
+      "next": "100"
      },
      {
-      "name": "Standing Lateral Raise",
+      "name": "Gym80 Low Row",
+      "next": "37.5"
+     },
+     {
+      "name": "Gym80 3043 Dual Shoulder Press (stack)",
       "next": "30"
      },
      {
+      "name": "Gym80 Lying Leg Curl",
+      "next": "30"
+     },
+     {
+      "name": "Reverse Pec Deck",
+      "next": "35"
+     },
+     {
+      "name": "Seated Lateral Raise",
+      "next": "32.5"
+     },
+     {
+      "name": "Cable Hammer Curl",
+      "next": "20"
+     },
+     {
+      "name": "Overhead Extension (Jordan)",
+      "next": "22.5 cap"
+     }
+    ]
+   },
+   {
+    "name": "C: Old Favourites",
+    "exercises": [
+     {
+      "name": "RDL with straps",
+      "next": "50 cap"
+     },
+     {
+      "name": "Machine Dip",
+      "next": "80 (cap 95)"
+     },
+     {
+      "name": "Single-Leg Press 45 (plate)",
+      "next": "30 per leg, left leads"
+     },
+     {
+      "name": "Single-Arm Cable Row",
+      "next": "17.5"
+     },
+     {
       "name": "Cable Face Pull",
-      "next": "25, staggered stance, fixed slight lean"
+      "next": "25"
+     },
+     {
+      "name": "Standing Calf Raise (RPL-5405 plate-loaded)",
+      "next": "80"
+     },
+     {
+      "name": "Gymleco Biceps Curl",
+      "next": "22.5"
+     },
+     {
+      "name": "Abs",
+      "next": "50"
      }
     ]
    }
@@ -13048,6 +13103,86 @@
     "17 Oct: RDL capped at 60 (no further load increases; progress via tempo). Leg Curl working weight 30. FORM RULE: a rep only counts with full ROM, 3s eccentric, no body English and a safe start position; add weight only after 12x3 counted reps."
    ],
    "endDate": "2026-11-10"
+  },
+  {
+   "name": "Full Body 2-day (6 exercises)",
+   "startDate": "2026-11-11",
+   "why": "Fewer, full-body sessions to fit a busy schedule and a motivation slump; 2 sessions a week cover everything.",
+   "frequency": "2 sessions per week (aim Wed + Sat); alternate A and B.",
+   "sessionLength": "35-40 min",
+   "rules": [
+    "6 exercises (4 upper, 2 lower), 3 working sets each",
+    "8-12 reps, 3s eccentric, full ROM, stop 1-2 reps short of failure",
+    "FORM RULE: a rep only counts with full ROM, 3s eccentric, no body English and a safe start position; add weight only after 12x3 counted reps",
+    "Low-motivation day: do the first 3 exercises and go home",
+    "Sore lower back/hamstrings: swap to an all-seated upper body day"
+   ],
+   "caps": {
+    "Machine Dip": "95 (progress via tempo/pause/reps)",
+    "Overhead Extension (Jordan)": "22.5",
+    "RDL": "50 working weight; 60 felt unsafe - progress by tempo only"
+   },
+   "days": [
+    {
+     "name": "Full Body A",
+     "exercises": [
+      {
+       "name": "45\u00b0 Leg Press",
+       "next": "160"
+      },
+      {
+       "name": "Incline Chest Press",
+       "next": "15 total, build to 12"
+      },
+      {
+       "name": "Lat Pulldown",
+       "next": "61, build to 12"
+      },
+      {
+       "name": "Gym80 Lying Leg Curl",
+       "next": "35"
+      },
+      {
+       "name": "Gym80 3043 Dual Shoulder Press (stack)",
+       "next": "30, build to 12"
+      },
+      {
+       "name": "Superset: V-Bar Pushdown + Bicep Curl (Nautilus or cable)",
+       "next": "25 + 41"
+      }
+     ]
+    },
+    {
+     "name": "Full Body B",
+     "exercises": [
+      {
+       "name": "RDL with straps",
+       "next": "50"
+      },
+      {
+       "name": "Gym80 55\u00b0 Row",
+       "next": "37.5 (30 on a tired day)"
+      },
+      {
+       "name": "Hoist Pec Fly",
+       "next": "43, build to 12 (Hoist is the chosen fly machine)"
+      },
+      {
+       "name": "Booty Booster",
+       "next": "95"
+      },
+      {
+       "name": "Standing Lateral Raise",
+       "next": "30"
+      },
+      {
+       "name": "Cable Face Pull",
+       "next": "25, staggered stance, fixed slight lean"
+      }
+     ]
+    }
+   ],
+   "endDate": "2026-12-18"
   }
  ]
 }
