@@ -2,12 +2,12 @@
  "export": {
   "owner": "Paul Branfield",
   "gym": "Sanctum",
-  "exportedOn": "2026-12-16",
-  "totalSessions": 97,
-  "totalSetsLogged": 2015,
+  "exportedOn": "2026-12-18",
+  "totalSessions": 98,
+  "totalSetsLogged": 2027,
   "dateRange": {
    "first": "2026-05-12",
-   "last": "2026-12-16"
+   "last": "2026-12-18"
   },
   "lifter": {
    "age": 57,
@@ -37,7 +37,7 @@
    "id": "epoch milliseconds, unique per session",
    "date": "ISO 8601 UTC timestamp",
    "dayName": "training day label, e.g. 'Upper A (Horizontal)'",
-   "day": "1 = Upper A, 2 = Lower A, 3 = Upper B, 4 = Lower B, 5 = Full Body A, 6 = Full Body B, 0 = one-off / travel / ad hoc",
+   "day": "1 = Upper A, 2 = Lower A, 3 = Upper B, 4 = Lower B, 5 = Full Body A, 6 = Full Body B, 7 = Enjoy & Grow A (Press & Pull), 8 = Enjoy & Grow B (Glutes, Shoulders & Back), 9 = Enjoy & Grow C (Old Favourites), 0 = one-off / travel / ad hoc / legacy",
    "block": "training block label where applicable",
    "source": "'sanctum' = logged conversationally, 'forge' = imported from the FORGE app, 'hotel' = travel session, 'sanctum-legacy' = Body-Part Split era (May-Aug 2026), 'app' = logged in the Sanctum Tracker web app",
    "exercises": "array of {name, sets: [{w, r}], notes?}",
@@ -12909,6 +12909,95 @@
     }
    ],
    "notes": "40-min session targeting muscles missed earlier in the week. Mostly 2 sets per exercise. Session time unknown (placeholder 19:00Z)."
+  },
+  {
+   "id": 1797600600000,
+   "day": 7,
+   "dayName": "A: Press & Pull",
+   "programme": "Enjoy & Grow (3-session rotation, supersets)",
+   "date": "2026-12-18T13:30:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "exercises": [
+    {
+     "name": "45\u00b0 Leg Press",
+     "sets": [
+      {
+       "w": 150,
+       "r": 10
+      },
+      {
+       "w": 150,
+       "r": 12
+      },
+      {
+       "w": 150,
+       "r": 12
+      }
+     ],
+     "notes": "Up from 130 (prescribed 130); 3 sets"
+    },
+    {
+     "name": "Lat Pulldown",
+     "sets": [
+      {
+       "w": 52,
+       "r": 12
+      },
+      {
+       "w": 52,
+       "r": 12
+      },
+      {
+       "w": 61,
+       "r": 8
+      }
+     ],
+     "notes": "52x12x2 achieved -> 61 is the new working weight"
+    },
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 20,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      }
+     ],
+     "notes": "Total weight; fewer reps than 8 Dec, likely fatigue after legs/pulldown. Hold 20"
+    },
+    {
+     "name": "Gym80 55\u00b0 Row",
+     "sets": [
+      {
+       "w": 30,
+       "r": 10
+      },
+      {
+       "w": 30,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Gym80 Pec Fly",
+     "sets": [
+      {
+       "w": 30,
+       "r": 12
+      },
+      {
+       "w": 30,
+       "r": 12
+      }
+     ],
+     "notes": "Hoist busy; up from 25 (20 Oct)"
+    }
+   ],
+   "notes": "First session of Enjoy & Grow programme (supersets, RIR 3). Done Friday instead of planned Saturday. Start time ~13:30 estimated from photo timestamp (14:04). Leg Extension not reported yet. Curl + Pushdown skipped; Paul plans to do them Sunday."
   }
  ],
  "previousProgrammes": [

@@ -38,9 +38,9 @@ Weights as of 19 Dec 2026. Each pair = superset, 2 sets each, 8–12 reps, RIR 3
 **A: Press & Pull**
 | Pair | Exercise 1 | Exercise 2 |
 |---|---|---|
-| 1 | 45° Leg Press 130 | Lat Pulldown 52 (→ 61 after 12×2) |
+| 1 | 45° Leg Press 150 | Lat Pulldown 61 |
 | 2 | Incline Chest Press 20 **total** | Gym80 55° Row 30 |
-| 3 | Hoist Pec Fly 43 | Leg Extension 35 |
+| 3 | Hoist Pec Fly 43 (or Gym80 Pec Fly 30 if busy) | Leg Extension 35 |
 | 4 | Nautilus Curl 36 | V-Bar Pushdown 25 |
 
 **B: Glutes, Shoulders & Back**
@@ -66,5 +66,6 @@ Check what he's done this week, and which session (A/B/C) is next, before sugges
 
 ## Logging
 - Master record: `paul-gym-records.json` (self-describing; see its `readme` block for the schema).
+- Day codes for this programme: 7 = A, 8 = B, 9 = C.
 - After each session, append it: `id` = epoch ms of `date`, `date` = ISO UTC. Ask for the session time; if unknown, use 19:00Z and note "time unknown". Recalculate the `export` totals. Check for duplicate ids.
 - Then commit and push with a message like `Log session YYYY-MM-DD`.
