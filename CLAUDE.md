@@ -67,6 +67,12 @@ Check what he's done this week, and which session (A/B/C) is next, before sugges
 ## Next session (planned)
 **Sun 20 Dec 2026: Session B**, with pair 4 swapped for the Nautilus Curl 36 + V-Bar Pushdown 25 skipped on 18 Dec. Back sore → swap Booty Booster for Leg Extension. Remove this section once logged.
 
+## 8-week tracking (18 Dec 2026 – 12 Feb 2027)
+Question: do shorter, less frequent sessions keep/build strength and muscle while he loses fat? Data lives in the `tracking` block of `paul-gym-records.json`.
+- **Weekly body check:** once a week (first session of the week, or ask on Sunday) ask for bodyweight (morning, after the toilet, before food) and waist (tape at the navel, relaxed, after breathing out). Append to `tracking.bodyMeasurements` and push.
+- **Key lifts:** Leg Press, Incline, Pulldown, Row. After each session that includes one, compare the best set's estimated 1RM (w × (1 + r/30)) with the baseline and tell him in one line (e.g. "Pulldown +6% on baseline").
+- **Review on 12 Feb 2027:** sessions per week, key-lift change %, weight and waist trend. Verdict: strength up or flat + waist down = working. Strength dropping >5% = add a set per muscle or a 3rd session.
+
 ## Logging
 - Master record: `paul-gym-records.json` (self-describing; see its `readme` block for the schema).
 - Day codes for this programme: 7 = A, 8 = B, 9 = C.

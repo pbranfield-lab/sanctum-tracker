@@ -13273,5 +13273,49 @@
    ],
    "endDate": "2026-12-18"
   }
- ]
+ ],
+ "tracking": {
+  "purpose": "8-week check of whether shorter, less frequent sessions (Enjoy & Grow) keep strength and muscle while losing fat.",
+  "start": "2026-12-18",
+  "review": "2027-02-12",
+  "method": "Key lifts: compare the best set each session as estimated 1RM (Epley: w*(1+r/30)) against baseline. Body: weekly bodyweight (morning, after toilet, before food) and waist (tape at navel, relaxed, exhale). Strength up or flat + waist down = keeping/gaining muscle while losing fat.",
+  "keyLifts": {
+   "45\u00b0 Leg Press": {
+    "baseline": {
+     "date": "2026-12-18",
+     "w": 150,
+     "r": 12
+    }
+   },
+   "Incline Chest Press": {
+    "baseline": {
+     "date": "2026-12-08",
+     "w": 20,
+     "r": 12
+    },
+    "note": "total weight"
+   },
+   "Lat Pulldown": {
+    "baseline": {
+     "date": "2026-12-18",
+     "w": 52,
+     "r": 12
+    }
+   },
+   "Gym80 55\u00b0 Row": {
+    "baseline": {
+     "date": "2026-12-18",
+     "w": 30,
+     "r": 10
+    }
+   }
+  },
+  "bodyMeasurements": [],
+  "bodyMeasurementFields": {
+   "date": "YYYY-MM-DD",
+   "weightKg": "number",
+   "waistCm": "number",
+   "notes": "optional"
+  }
+ }
 }
