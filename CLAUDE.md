@@ -64,6 +64,9 @@ Weights as of 19 Dec 2026. Each pair = superset, 2 sets each, 8–12 reps, RIR 3
 
 Check what he's done this week, and which session (A/B/C) is next, before suggesting a session. Over a week aim for every muscle to get worked at least twice; with only 2 sessions that's fine, just keep rotating.
 
+## Next session (planned)
+**Sun 20 Dec 2026: Session B**, with pair 4 swapped for the Nautilus Curl 36 + V-Bar Pushdown 25 skipped on 18 Dec. Back sore → swap Booty Booster for Leg Extension. Remove this section once logged.
+
 ## Logging
 - Master record: `paul-gym-records.json` (self-describing; see its `readme` block for the schema).
 - Day codes for this programme: 7 = A, 8 = B, 9 = C.
