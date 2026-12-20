@@ -41,14 +41,14 @@ Weights as of 19 Dec 2026. Each pair = superset, 2 sets each, 8–12 reps, RIR 3
 | 1 | 45° Leg Press 150 | Lat Pulldown 61 |
 | 2 | Incline Chest Press 20 **total** | Gym80 55° Row 30 |
 | 3 | Hoist Pec Fly 43 (or Gym80 Pec Fly 30 if busy) | Leg Extension 35 |
-| 4 | Nautilus Curl 36 | V-Bar Pushdown 25 |
+| 4 | Nautilus Curl 36 | V-Bar Pushdown 27.5 |
 
 **B: Glutes, Shoulders & Back**
 | Pair | Exercise 1 | Exercise 2 |
 |---|---|---|
-| 1 | Booty Booster 100 | Gym80 Low Row 37.5 |
+| 1 | Booty Booster 100 | Gym80 3045 Dual Seated Row 53 |
 | 2 | Gym80 3043 Shoulder Press 30 | Gym80 Lying Leg Curl 30 |
-| 3 | Reverse Pec Deck 35 | Seated Lateral Raise 32.5 |
+| 3 | Reverse Pec Deck 35 | Seated Lateral Raise 35 |
 | 4 | Cable Hammer Curl 20 | Overhead Extension (Jordan) 22.5 (cap) |
 
 **C: Old Favourites**
@@ -60,12 +60,12 @@ Weights as of 19 Dec 2026. Each pair = superset, 2 sets each, 8–12 reps, RIR 3
 | 4 | Gymleco Biceps Curl 22.5 | Abs machine 50 |
 
 **Back-sore swaps:** Leg Press / Booty Booster / RDL / Single-Leg Press → Leg Extension or Lying Leg Curl. Standing cable work → seated version. Calf raise → skip.
-**Alternatives if a machine is busy:** Shoulder Press → Nautilus Leverage 20 plates or Pure Kraft 4363 20 total; Low Row → Nautilus Leverage Row.
+**Alternatives if a machine is busy:** Shoulder Press → Nautilus Leverage 20 plates or Pure Kraft 4363 20 total; Seated Row → Gym80 Low Row or Nautilus Leverage Row.
 
 Check what he's done this week, and which session (A/B/C) is next, before suggesting a session. Over a week aim for every muscle to get worked at least twice; with only 2 sessions that's fine, just keep rotating.
 
 ## Next session (planned)
-**Sun 20 Dec 2026: Session B**, with pair 4 swapped for the Nautilus Curl 36 + V-Bar Pushdown 25 skipped on 18 Dec. Back sore → swap Booty Booster for Leg Extension. Remove this section once logged.
+**Session C** (A done 18 Dec, B done 20 Dec). Remove/update this section once logged.
 
 ## 8-week tracking (18 Dec 2026 – 12 Feb 2027)
 Question: do shorter, less frequent sessions keep/build strength and muscle while he loses fat? Data lives in the `tracking` block of `paul-gym-records.json`.

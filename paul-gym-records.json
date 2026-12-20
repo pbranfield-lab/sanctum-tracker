@@ -2,12 +2,12 @@
  "export": {
   "owner": "Paul Branfield",
   "gym": "Sanctum",
-  "exportedOn": "2026-12-18",
-  "totalSessions": 98,
-  "totalSetsLogged": 2027,
+  "exportedOn": "2026-12-20",
+  "totalSessions": 99,
+  "totalSetsLogged": 2038,
   "dateRange": {
    "first": "2026-05-12",
-   "last": "2026-12-18"
+   "last": "2026-12-20"
   },
   "lifter": {
    "age": 57,
@@ -12998,6 +12998,96 @@
     }
    ],
    "notes": "First session of Enjoy & Grow programme (supersets, RIR 3). Done Friday instead of planned Saturday. Start time ~13:30 estimated from photo timestamp (14:04). Leg Extension skipped. Curl + Pushdown skipped; Paul plans to do them Sunday."
+  },
+  {
+   "id": 1797789600000,
+   "day": 8,
+   "dayName": "B: Glutes, Shoulders & Back (short, upper only)",
+   "programme": "Enjoy & Grow (3-session rotation, supersets)",
+   "date": "2026-12-20T18:00:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "exercises": [
+    {
+     "name": "Gym80 3045 Dual Seated Row",
+     "sets": [
+      {
+       "w": 37,
+       "r": 15
+      },
+      {
+       "w": 53,
+       "r": 12
+      }
+     ],
+     "notes": "New machine, used for Low Row. 37 far too light; 53x12 with good form (chest on pad, full ROM) = new working weight"
+    },
+    {
+     "name": "Gym80 3043 Dual Shoulder Press (stack)",
+     "sets": [
+      {
+       "w": 30,
+       "r": 8
+      },
+      {
+       "w": 30,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Reverse Pec Deck",
+     "sets": [
+      {
+       "w": 35,
+       "r": 8
+      },
+      {
+       "w": 35,
+       "r": 8
+      }
+     ]
+    },
+    {
+     "name": "Seated Lateral Raise",
+     "sets": [
+      {
+       "w": 32.5,
+       "r": 12
+      },
+      {
+       "w": 32.5,
+       "r": 12
+      }
+     ],
+     "notes": "Up from 10,10 -> next 35"
+    },
+    {
+     "name": "Nautilus Curl",
+     "sets": [
+      {
+       "w": 36,
+       "r": 8
+      },
+      {
+       "w": 36,
+       "r": 8
+      }
+     ],
+     "notes": "Both sets to failure"
+    },
+    {
+     "name": "V-Bar Pushdown",
+     "sets": [
+      {
+       "w": 27.5,
+       "r": 8
+      }
+     ],
+     "notes": "Up from 25; 1 set to failure"
+    }
+   ],
+   "notes": "Short session: legs and chest sore from 18 Dec, so Booty Booster and Leg Curl dropped; pair 4 swapped to Curl + Pushdown (skipped 18 Dec). Start ~18:00 from photo timestamp (18:05)."
   }
  ],
  "previousProgrammes": [
