@@ -4,7 +4,7 @@
   "gym": "Sanctum",
   "exportedOn": "2026-12-20",
   "totalSessions": 99,
-  "totalSetsLogged": 2038,
+  "totalSetsLogged": 2039,
   "dateRange": {
    "first": "2026-05-12",
    "last": "2026-12-20"
@@ -13082,9 +13082,13 @@
       {
        "w": 27.5,
        "r": 8
+      },
+      {
+       "w": 27.5,
+       "r": 8
       }
      ],
-     "notes": "Up from 25; 1 set to failure"
+     "notes": "Up from 25; set 1 to failure"
     }
    ],
    "notes": "Short session: legs and chest sore from 18 Dec, so Booty Booster and Leg Curl dropped; pair 4 swapped to Curl + Pushdown (skipped 18 Dec). Start ~18:00 from photo timestamp (18:05)."
