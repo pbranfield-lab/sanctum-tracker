@@ -28,6 +28,7 @@ Why: by Dec 2026 Paul found sessions painful (the burn) and boring, and was forc
 - Check in on enjoyment after sessions ("which bit did you like / hate?") and swap out exercises he dislikes.
 
 ## Safety caps and history
+- **Right leg nerve pain (from 24 Dec 2026):** outside of the right leg, hip to just below the knee. Until he says a GP/physio has assessed and cleared him: no gym, or at most seated back-supported upper body if cleared. Ask how it is before every session. Red flags (saddle numbness, bladder/bowel change, leg/foot weakness, both legs) → 999/A&E.
 - **Lower back:** recurring soreness. RDL working weight is **50** (60 felt unsafe), so progress by tempo only. When the back is sore, use seated or chest-supported work only: no RDL, leg press, booty booster or standing cable work. Leg Extension is the back-safe leg option. If pain is sharp or runs down a leg, tell him to see a physio or GP.
 - **Right shoulder:** prefer a neutral grip. On presses keep the elbows slightly forward. Machine Dip is capped at **95** (progress via a 4 s lowering, a 1 s pause, and building to 15 reps). On pec fly, don't let the arms go behind the body.
 - Overhead Extension (Jordan) is capped at **22.5** because the start position is unsafe when heavier.
