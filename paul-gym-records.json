@@ -2,12 +2,12 @@
  "export": {
   "owner": "Paul Branfield",
   "gym": "Sanctum",
-  "exportedOn": "2026-12-20",
-  "totalSessions": 99,
-  "totalSetsLogged": 2039,
+  "exportedOn": "2026-12-31",
+  "totalSessions": 100,
+  "totalSetsLogged": 2052,
   "dateRange": {
    "first": "2026-05-12",
-   "last": "2026-12-20"
+   "last": "2026-12-31"
   },
   "lifter": {
    "age": 57,
@@ -13093,6 +13093,105 @@
     }
    ],
    "notes": "Short session: legs and chest sore from 18 Dec, so Booty Booster and Leg Curl dropped; pair 4 swapped to Curl + Pushdown (skipped 18 Dec). Start ~18:00 from photo timestamp (18:05)."
+  },
+  {
+   "id": 1798743600000,
+   "day": 0,
+   "dayName": "Upper Body (seated, leg pain)",
+   "programme": "Enjoy & Grow (3-session rotation, supersets)",
+   "date": "2026-12-31T19:00:00.000Z",
+   "location": "Sanctum",
+   "source": "sanctum",
+   "exercises": [
+    {
+     "name": "Incline Chest Press",
+     "sets": [
+      {
+       "w": 10,
+       "r": 12
+      },
+      {
+       "w": 15,
+       "r": 8
+      },
+      {
+       "w": 20,
+       "r": 8
+      }
+     ],
+     "notes": "Total weight; 10 and 15 treated as warm-ups; 20x8 to failure (interpretation not confirmed)"
+    },
+    {
+     "name": "Gym80 3045 Dual Seated Row",
+     "sets": [
+      {
+       "w": 53,
+       "r": 12
+      },
+      {
+       "w": 53,
+       "r": 12
+      }
+     ],
+     "notes": "12x2 -> next ~58-60"
+    },
+    {
+     "name": "Lat Pulldown",
+     "sets": [
+      {
+       "w": 61,
+       "r": 8
+      },
+      {
+       "w": 61,
+       "r": 8
+      }
+     ],
+     "notes": "Both sets at 61; build to 12"
+    },
+    {
+     "name": "Seated Lateral Raise",
+     "sets": [
+      {
+       "w": 32.5,
+       "r": 12
+      },
+      {
+       "w": 32.5,
+       "r": 12
+      }
+     ],
+     "notes": "2nd session at 12,12 -> 35 next"
+    },
+    {
+     "name": "Hoist Pec Fly",
+     "sets": [
+      {
+       "w": 43,
+       "r": 12
+      },
+      {
+       "w": 43,
+       "r": 12
+      }
+     ],
+     "notes": "To failure; next 47 (next stack step)"
+    },
+    {
+     "name": "Nautilus Curl",
+     "sets": [
+      {
+       "w": 36,
+       "r": 9
+      },
+      {
+       "w": 36,
+       "r": 10
+      }
+     ]
+    }
+   ],
+   "notes": "Seated upper body only: right leg/hip ache ongoing, Paul chose not to train legs. Session time unknown (placeholder 19:00Z)."
   }
  ],
  "previousProgrammes": [
